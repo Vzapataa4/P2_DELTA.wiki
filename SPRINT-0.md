@@ -195,3 +195,496 @@ Se optó por una arquitectura cliente-servidor de 3 capas (presentación, lógic
 **MATRIZ DE ALINEACIÓN**
 
 Conecta cada requisito funcional (RF-01 a RF-10) con el mecanismo de seguridad real implementado en la arquitectura.
+
+
+A nivel técnico, la arquitectura de La Amassadera Inteligente debe garantizar que el sistema sea seguro, confiable y respetuoso con la privacidad de los datos del cliente. Esta sección documenta los mecanismos de seguridad, gestión de roles, estrategias de tolerancia a fallos y consideraciones de privacidad asociadas al uso de la IA, alineándose explícitamente con los requisitos del producto y las mejores prácticas de seguridad.
+
+---
+
+## 1. SEGURIDAD
+
+### 1.1 Autenticación
+
+**Mecanismo:** JWT (JSON Web Tokens) con tokens de corta duración.
+
+**Implementación técnica:**
+- Usuario inicia sesión con correo y contraseña
+- Backend valida credenciales contra base de datos (contraseñas hasheadas con bcrypt, 12 rondas)
+- Sistema genera JWT con payload: `{sub: correo, exp: timestamp+8h, iat: timestamp}`
+- Token se almacena en `sessionStorage` del navegador (NO en localStorage para mayor seguridad ante XSS)
+- Cada request al backend incluye: `Authorization: Bearer <token>`
+- Token expira automáticamente después de 8 horas (se requiere re-login)
+
+**Justificación:**
+- JWT es stateless (no requiere sesiones en servidor)
+- Corta duración (8 horas) minimiza daño si token es comprometido
+- sessionStorage se borra al cerrar pestaña del navegador (mejor que localStorage)
+- Contraseñas nunca viajan en texto plano ni se almacenan sin hash
+
+**Código relevante:**
+```python
+# backend/app/auth.py
+def create_access_token(data: dict) -> str:
+    to_encode = data.copy()
+    expire = datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    to_encode.update({"exp": expire})
+    return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+```
+
+### 1.2 Autorización (Control de Acceso)
+
+**Modelo:** Role-Based Access Control (RBAC) con dos roles iniciales:
+
+| Rol | Permisos | Acceso |
+|-----|----------|--------|
+| **ADMIN** | Crear/editar/eliminar usuarios, ver reportes financieros, acceder a todas las funciones | Panel completo |
+| **EMPLEADO** | Ver inventario, registrar ventas, consultar recetas (solo lectura) | Módulos limitados |
+
+**Implementación técnica:**
+- Modelo `RolUsuario` enum: `ADMIN`, `EMPLEADO` (extensible para Sprint 2)
+- Cada Usuario tiene un campo `rol` en la BD
+- Endpoint protegido valida rol antes de procesar:
+```python
+def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)) -> Usuario:
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        correo = payload.get("sub")
+        if correo is None: raise HTTPException(status_code=401)
+        user = db.query(Usuario).filter_by(correo=correo).first()
+        if not user: raise HTTPException(status_code=401)
+        return user
+    except JWTError:
+        raise HTTPException(status_code=401, detail="Token inválido")
+
+def require_admin(user: Usuario = Depends(get_current_user)) -> Usuario:
+    if user.rol != RolUsuario.ADMIN:
+        raise HTTPException(status_code=403, detail="Requiere permisos de administrador")
+    return user
+```
+
+**Validación en frontend:**
+- Rutas protegidas redirigen a login si `session.token` no existe
+- Botones/menús se ocultan si `session.rol != ADMIN`
+- **Importante:** Validación en frontend es cosmética; la verdadera validación ocurre en backend
+
+**Escalabilidad para Sprint 2:**
+- Agregar permisos granulares: `PermisosUsuario` tabla con flags (crear_venta, ver_reportes, etc.)
+- Permitir múltiples distribuidores en un tenant SaaS futuro
+
+---
+
+## 2. MANEJO DE FALLOS
+
+### 2.1 Estrategia de Resiliencia
+
+**Escenarios de fallo anticipados:**
+
+#### 2.1.1 Fallo de la API de Claude (IA)
+
+**Escenario:** El asistente de IA no responde o retorna error.
+
+**Comportamiento esperado:**
+- El sistema **NO bloquea** operaciones de negocio (inventario, ventas, recetas)
+- Las recomendaciones de IA son **opcionales**, no críticas
+- Al llamar `/api/ia/recomendaciones` y fallar Claude, el backend:
+  1. Captura la excepción
+  2. Registra el error en logs
+  3. Retorna respuesta HTTP 200 con campo `recomendaciones: null` y `error: "Servicio de IA no disponible. Intenta más tarde."`
+
+**Implementación técnica:**
+```python
+# backend/app/routers/ia.py
+@router.get("/api/ia/recomendaciones")
+def get_recomendaciones(user: Usuario = Depends(auth.get_current_user), db: Session = Depends(get_db)):
+    try:
+        # Análisis de consumo histórico
+        consumo = analizar_consumo_historico(user.id, db)
+        
+        # Llamada a Claude
+        recomendaciones = llamar_claude(consumo)
+        return {"recomendaciones": recomendaciones}
+    
+    except requests.Timeout:
+        # Claude no responde en 10 segundos
+        logger.warning(f"Timeout llamando Claude para usuario {user.id}")
+        return {"recomendaciones": None, "error": "Servicio de IA no disponible. Intenta más tarde."}
+    
+    except anthropic.APIError as e:
+        # Error de API (cuota agotada, key inválida, etc.)
+        logger.error(f"Error Claude: {e}")
+        return {"recomendaciones": None, "error": "Servicio de IA no disponible. Intenta más tarde."}
+    
+    except Exception as e:
+        # Error inesperado
+        logger.critical(f"Error inesperado en recomendaciones: {e}")
+        return {"recomendaciones": None, "error": "Error interno. Contacta administrador."}
+```
+
+**Frontend:**
+```javascript
+// src/pages/IA.jsx
+const [recomendaciones, setRecomendaciones] = useState(null);
+const [error, setError] = useState("");
+
+useEffect(() => {
+    api.getRecomendaciones(session.token)
+        .then(data => {
+            if (data.error) {
+                setError(data.error);
+                setRecomendaciones(null);
+            } else {
+                setRecomendaciones(data.recomendaciones);
+            }
+        })
+        .catch(err => setError("No se pudo cargar recomendaciones"));
+}, []);
+```
+
+#### 2.1.2 Fallo de la Base de Datos
+
+**Escenario:** PostgreSQL/SQLite no responde o está corrupta.
+
+**Comportamiento esperado:**
+- El servidor retorna HTTP 500 con mensaje genérico (no expone detalles técnicos)
+- Logs registran el error con stack trace completo
+- Cliente muestra: "Error del servidor. Intenta de nuevo más tarde."
+
+**Implementación técnica:**
+```python
+# backend/app/main.py
+from fastapi.exceptions import RequestValidationError
+from starlette.exceptions import HTTPException
+
+@app.exception_handler(Exception)
+async def general_exception_handler(request, exc):
+    logger.error(f"Excepción no manejada: {exc}", exc_info=True)
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "Error interno del servidor. Intenta de nuevo más tarde."}
+    )
+
+@app.exception_handler(SQLAlchemy_Exception)
+async def database_exception_handler(request, exc):
+    logger.critical(f"Error de BD: {exc}", exc_info=True)
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "Error de base de datos. Contacta al administrador."}
+    )
+```
+
+#### 2.1.3 Fallo de Red (Timeout en Cliente)
+
+**Escenario:** El cliente pierde conexión o el servidor tarda más de 30 segundos.
+
+**Comportamiento esperado:**
+- Fetch timeout en cliente (frontend configura timeout de 30 segundos)
+- Se muestra error al usuario: "No se pudo conectar con el servidor..."
+- Usuario puede reintentar la operación
+
+**Implementación técnica:**
+```javascript
+// src/api/client.js
+async function request(path, { method = "GET", body, token } = {}) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 30000); // 30 segundos
+    
+    try {
+        const res = await fetch(`${BASE_URL}${path}`, {
+            method,
+            headers: { "Content-Type": "application/json", ... },
+            body: body ? JSON.stringify(body) : undefined,
+            signal: controller.signal
+        });
+        clearTimeout(timeout);
+        
+        if (!res.ok) {
+            const data = await res.json();
+            throw new Error(data.detail || "Error en la solicitud");
+        }
+        return res.json();
+    } catch (error) {
+        clearTimeout(timeout);
+        if (error.name === "AbortError") {
+            throw new Error("Conexión perdida. Verifica tu internet.");
+        }
+        throw error;
+    }
+}
+```
+
+### 2.2 Registro de Errores (Logging)
+
+**Estándar:** Todos los errores se registran en logs con:
+- Timestamp
+- Nivel (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+- Usuario (si aplica)
+- Descripción del error
+- Stack trace (excepto errores esperados)
+
+**Configuración en Backend:**
+```python
+# backend/app/main.py
+import logging
+from logging.handlers import RotatingFileHandler
+
+logger = logging.getLogger(__name__)
+handler = RotatingFileHandler("logs/app.log", maxBytes=10MB, backupCount=5)
+formatter = logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
+handler.setFormatter(formatter)
+logger.addHandler(handler)
+logger.setLevel(logging.DEBUG)
+```
+
+**Ejemplo de uso:**
+```python
+logger.info(f"Usuario {user.correo} inició sesión exitosamente")
+logger.warning(f"Intento de acceso no autorizado a /api/usuarios por {user.correo}")
+logger.error(f"Fallo al descuento de insumos en venta {venta.id}: {e}")
+logger.critical(f"BD no disponible: {e}")
+```
+
+---
+
+## 3. PRIVACIDAD Y USO RESPONSABLE DE IA
+
+### 3.1 Minimización de Datos Enviados a Claude
+
+**Principio:** Solo se envía a Claude la información necesaria para generar recomendaciones; NO se envían datos sensibles de usuarios.
+
+**Datos que SÍ se envían a Claude:**
+- Consumo histórico de insumos (últimos 30 días): `{insumo: "Harina", consumido: 150kg, fecha: [...]}`
+- Nivel actual de inventario: `{insumo: "Harina", disponible: 50kg, minimo: 30kg}`
+- Histórico de ventas agregado: `{receta: "Pan Mantequilla", unidades_vendidas: 50, tendencia: "estable"}`
+
+**Datos que NO se envían a Claude:**
+- Nombres/correos de usuarios
+- Precios o márgenes de ganancia (información financiera sensible)
+- Identidad del distribuidor o cliente
+- Detalles de proveedores (contactos, negociaciones)
+- Contraseñas o tokens
+
+**Implementación técnica:**
+```python
+# backend/app/routers/ia.py
+def preparar_prompt_ia(user_id: int, db: Session) -> str:
+    """Prepara datos anonimizados para enviar a Claude"""
+    
+    # Datos anonimizados: solo cantidades y fechas
+    consumo = db.query(RecetaInsumo, Venta).filter(
+        Venta.usuario_id == user_id,
+        Venta.fecha >= datetime.now() - timedelta(days=30)
+    ).all()
+    
+    insumos_resumen = {}
+    for receta_insumo, venta in consumo:
+        insumo_name = receta_insumo.insumo.nombre  # Sin ID ni usuario
+        cantidad = receta_insumo.cantidad_requerida * venta.cantidad
+        if insumo_name not in insumos_resumen:
+            insumos_resumen[insumo_name] = {"consumido": 0, "dias": []}
+        insumos_resumen[insumo_name]["consumido"] += cantidad
+        insumos_resumen[insumo_name]["dias"].append(venta.fecha.isoformat())
+    
+    # Nivel actual de inventario (anonimizado)
+    niveles = db.query(Insumo).filter(Insumo.usuario_id == user_id).all()
+    inventario_resumen = {
+        i.nombre: {"disponible": i.cantidad_disponible, "minimo": i.nivel_minimo}
+        for i in niveles
+    }
+    
+    # Prompt sin información personal ni financiera
+    prompt = f"""
+    Analiza estos datos de inventario y consumo de una panadería:
+    
+    Consumo últimos 30 días:
+    {json.dumps(insumos_resumen, indent=2)}
+    
+    Niveles actuales de inventario:
+    {json.dumps(inventario_resumen, indent=2)}
+    
+    Recomendaciones:
+    1. ¿Qué insumos están por debajo del nivel mínimo?
+    2. ¿Cuándo se debe reabastecer, según el consumo histórico?
+    3. ¿Hay patrones de consumo que sugieran cambios en producción?
+    
+    Responde en español, de forma clara y accionable.
+    """
+    return prompt
+```
+
+### 3.2 Retención y Eliminación de Datos
+
+**Política de retención:**
+- **Registros de ventas:** Se conservan indefinidamente (necesarios para auditoría financiera)
+- **Logs de sistema:** Se rotan cada 7 días, se eliminan después de 3 meses
+- **Tokens JWT:** Se descartan automáticamente al expirar (8 horas)
+- **Contraseñas antiguas:** Solo se almacena el hash actual; cambios antiguos se sobrescriben
+
+**Eliminación de usuario (futuro):**
+- Si un usuario solicita eliminar su cuenta (Sprint 2):
+  1. Se marcan todas sus transacciones como "anónimas" (reemplazar correo con hash)
+  2. Se eliminan logs personales > 3 meses
+  3. Datos de inventario/recetas se conservan (propiedad del negocio)
+  4. Cuenta se marca como INACTIVA, no se elimina completamente
+
+### 3.3 Conformidad con Regulaciones
+
+**GDPR (si aplica en Europa):**
+- Derecho al acceso: Usuario puede solicitar un export de sus datos
+- Derecho al olvido: Se puede anonimizar/eliminar datos personales con solicitud formal
+- Consentimiento: Se requiere aceptación de política de privacidad al registrarse
+
+**Normativa colombiana (LSCA - Ley de Servicio de Ciberseguridad):**
+- Datos personales encriptados en tránsito (HTTPS obligatorio)
+- Contraseñas hasheadas (bcrypt, nunca en texto plano)
+- Logs de acceso se preservan para auditoría
+- Acceso a datos limitado a personal autorizado (roles ADMIN)
+
+**Implementación:**
+```python
+# backend/app/main.py
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],  # Solo dominio de confianza
+    allow_credentials=True,
+    allow_methods=["POST", "GET"],  # No permitir DELETE/PUT sin validación
+    allow_headers=["Authorization", "Content-Type"],
+)
+
+# Forzar HTTPS en producción
+@app.middleware("http")
+async def https_redirect(request: Request, call_next):
+    if request.url.scheme != "https" and os.getenv("ENV") == "production":
+        url = request.url.replace(scheme="https")
+        return RedirectResponse(url=url)
+    return await call_next(request)
+```
+
+---
+
+## 4. GESTIÓN DE SECRETOS Y CONFIGURACIÓN SENSIBLE
+
+### 4.1 Variables de Entorno
+
+**Variables críticas:**
+| Variable | Uso | Almacenamiento Seguro |
+|----------|-----|----------------------|
+| `SECRET_KEY` | Firma de JWT | `.env` local (nunca en git) |
+| `ANTHROPIC_API_KEY` | Acceso a Claude | `.env` local, rotado cada 6 meses |
+| `DATABASE_URL` | Conexión a BD | `.env` local |
+| `CORS_ORIGINS` | Dominios permitidos | `.env` local |
+
+**Archivo `.env.example` (sin valores sensibles):**
+```
+SECRET_KEY=your-secret-key-here
+ANTHROPIC_API_KEY=your-api-key-here
+DATABASE_URL=sqlite:///./amassadera.db
+CORS_ORIGINS=http://localhost:5173
+ENV=development
+```
+
+**Implementación:**
+```python
+# backend/app/config.py
+from pydantic import BaseSettings
+import os
+
+class Settings(BaseSettings):
+    SECRET_KEY: str = os.getenv("SECRET_KEY", "dev-key-change-in-prod")
+    ANTHROPIC_API_KEY: str = os.getenv("ANTHROPIC_API_KEY")
+    DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./amassadera.db")
+    CORS_ORIGINS: list = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
+    ENV: str = os.getenv("ENV", "development")
+    
+    class Config:
+        env_file = ".env"
+        case_sensitive = True
+
+settings = Settings()
+```
+
+### 4.2 Auditoría de Acceso
+
+**Eventos auditados:**
+- Login exitoso / fallido
+- Cambio de rol de usuario
+- Creación/edición/eliminación de recetas (quién, cuándo, qué cambió)
+- Llamadas a IA (cuándo se hizo, qué entrada se envió)
+- Acceso a reportes financieros
+
+**Tabla de auditoría:**
+```python
+# backend/app/models.py
+class AuditoriaEvento(Base):
+    __tablename__ = "auditoria_eventos"
+    
+    id = Column(Integer, primary_key=True)
+    usuario_id = Column(Integer, ForeignKey("usuarios.id"), nullable=True)
+    tipo_evento = Column(String, index=True)  # "LOGIN", "VENTA_CREADA", "IA_LLAMADA"
+    descripcion = Column(String)
+    datos_anteriores = Column(JSON, nullable=True)  # Para cambios
+    datos_nuevos = Column(JSON, nullable=True)
+    ip_origen = Column(String, nullable=True)
+    timestamp = Column(DateTime, default=datetime.utcnow, index=True)
+```
+
+**Logging de eventos:**
+```python
+# backend/app/utils.py
+def registrar_auditoria(db: Session, usuario_id: int, tipo: str, descripcion: str, datos_nuevos=None, datos_anteriores=None):
+    evento = AuditoriaEvento(
+        usuario_id=usuario_id,
+        tipo_evento=tipo,
+        descripcion=descripcion,
+        datos_nuevos=datos_nuevos,
+        datos_anteriores=datos_anteriores,
+        ip_origen=request.client.host
+    )
+    db.add(evento)
+    db.commit()
+    logger.info(f"Auditoría: usuario {usuario_id} - {tipo}: {descripcion}")
+```
+
+---
+
+## 5. MATRIZ DE SEGURIDAD: REQUISITOS DEL PRODUCTO ALINEADOS CON ARQUITECTURA
+
+| Requisito Funcional | Aspecto Seguridad | Mecanismo Implementado |
+|---------------------|-------------------|------------------------|
+| RF-01: Inventario en tiempo real | Autorización | Solo ADMIN puede crear insumos; EMPLEADO ve solo lectura |
+| RF-02: Alertas de nivel mínimo | Integridad | Descuentos de insumos se validan antes de confirmar venta |
+| RF-03: Registro de pedidos | Auditoría | Cada pedido registra quién lo creó, cuándo, y qué cambios tuvo |
+| RF-04: Registro de ventas | Autenticación + Auditoría | Solo usuarios autenticados; toda venta queda en log |
+| RF-05: Cálculo de costo por receta | Integridad de datos | Costos se recalculan solo si insumos cambian; sin modificación manual |
+| RF-06: Panel de control | Autorización | Solo datos del usuario autenticado, no de otros negocios (future SaaS) |
+| RF-07: Proyección de IA | Privacidad | Datos anonimizados enviados a Claude; sin información personal/financiera |
+| RF-08: Sugerencias de IA | Resilencia | Si Claude falla, sistema sigue funcionando sin la recomendación |
+| RF-09: Múltiples usuarios + roles | Autorización | RBAC con validación en frontend (UX) y backend (seguridad real) |
+| RF-10: Análisis por proveedor | Autorización | Solo ADMIN accede a reportes financieros por proveedor |
+
+---
+
+## 6. PLAN DE MEJORA PARA SPRINTS POSTERIORES
+
+### Sprint 2:
+- [ ] Two-Factor Authentication (2FA) para ADMIN
+- [ ] Historial de cambios detallado (quién editó qué insumo, cuándo)
+- [ ] Encriptación de base de datos en reposo
+- [ ] Límite de intentos de login fallidos (3 intentos → bloqueo 15 min)
+
+### Sprint 3:
+- [ ] Integración con WhatsApp Business (requiere validación de números)
+- [ ] Cumplimiento GDPR completo (export de datos, derecho al olvido)
+- [ ] Multi-tenant SaaS (aislamiento de datos por negocio)
+
+### Sprint 4:
+- [ ] Certificado SSL/TLS automatizado (Let's Encrypt)
+- [ ] Backup automatizado cifrado
+- [ ] Penetration testing (auditoría externa de seguridad)
+
+---
+
+## Conclusión
+
+La arquitectura de La Amassadera Inteligente está diseñada para ser segura, resiliente y respetuosa con la privacidad desde el MVP. Cada decisión técnica (JWT, bcrypt, validación en backend, datos anonimizados para IA) está justificada por un requisito del producto o una mejor práctica de seguridad. Los mecanismos de manejo de fallos garantizan que el sistema siga operativo aunque componentes externos (Claude, BD) fallen temporalmente, minimizando la interrupción del negocio.
+
+La combinación de autenticación robusta, autorización basada en roles, registro exhaustivo de auditoría y minimización de datos personales asegura que el sistema cumpla con estándares de seguridad y privacidad esperados para una aplicación que maneja datos financieros y operativos de un negocio real.
