@@ -228,8 +228,6 @@ Recomendación para el equipo: en la configuración del repositorio en GitHub (S
 
 ## BACKLOG SPRINT 1 (AL DÍA)
 
-Esta página resume el estado del Backlog para el cierre del Sprint 1, como pide el documento maestro ("Backlog al día — ¡Es necesario ir cerrando los Sprints!"). El detalle completo de las 22 historias originales del producto sigue estando en la página **Backlog** (Sprint 0); aquí solo se listan las historias que corresponden a este sprint.
-
 **1. Las 11 historias originales de Sprint 1 — todas completadas**
 
 | HU | Historia | Estado |
