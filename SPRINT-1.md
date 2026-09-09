@@ -225,3 +225,65 @@ Se configuró un pipeline en GitHub Actions (`.github/workflows/ci.yml`) que se 
 - **Frontend:** instala dependencias, corre `npm run lint` (oxlint) y `npm run build` (valida que el proyecto compile sin errores).
 
 Recomendación para el equipo: en la configuración del repositorio en GitHub (Settings → Branches → Branch protection rules), activar "Require status checks to pass before merging" sobre la rama `main`, para que un Pull Request no se pueda fusionar si el pipeline falla — esto bloquea automáticamente código que rompa las pruebas o el build, sin depender de que alguien lo revise manualmente.
+
+## BACKLOG SPRINT 1 (AL DÍA)
+
+Esta página resume el estado del Backlog para el cierre del Sprint 1, como pide el documento maestro ("Backlog al día — ¡Es necesario ir cerrando los Sprints!"). El detalle completo de las 22 historias originales del producto sigue estando en la página **Backlog** (Sprint 0); aquí solo se listan las historias que corresponden a este sprint.
+
+**1. Las 11 historias originales de Sprint 1 — todas completadas**
+
+| HU | Historia | Estado |
+|---|---|---|
+| HU-01 | Iniciar sesión | Completada |
+| HU-03 | Registrar insumos | Completada |
+| HU-04 | Ver inventario actual | Completada |
+| HU-05 | Alerta de insumo bajo | Completada |
+| HU-09 | Registrar venta / pedido | Completada |
+| HU-10 | Descuento automático de insumos | Completada |
+| HU-13 | Registrar receta | Completada |
+| HU-14 | Calcular costo de receta | Completada |
+| HU-16 | Ver panel principal | Completada |
+| HU-19 | Analizar consumo histórico | Completada |
+| HU-20 | Recomendar reabastecimiento |Completada |
+
+Detalle de tareas, criterios de aceptación y estimación de cada una: ver página **Backlog**. Evidencia de que funcionan: ver **Casos de Prueba** (25/25 pruebas automatizadas pasando).
+
+**2. Historias nuevas, agregadas durante el Sprint 1**
+
+Durante la reunión con el Product Owner del 5 de agosto de 2026 (ver **Ceremonias y Acuerdos — Sprint 1**), Mauricio pidió 3 funcionalidades adicionales al ver el panel principal del prototipo. Se decidió adelantarlas y ya quedaron completadas en esta misma entrega:
+
+**HU-23 — Clasificar insumos por nivel de alerta (color)**
+**Como** dueño/administrador, **quiero** ver los insumos clasificados en 3 niveles (Ok, Medio, Bajo) con su respectivo color, **para** priorizar el reabastecimiento con más matiz que una simple alerta binaria.
+
+- **Tareas:** lógica de clasificación en 3 niveles (backend); badges de color en la tabla de inventario (frontend).
+- **Criterios de aceptación:** cantidad < nivel mínimo → "Bajo" (rojo); entre el nivel mínimo y 1.5× → "Medio" (naranjado); igual o mayor a 1.5× → "Ok" (verde).
+- **Estimación:** 2 puntos.
+- **Responsable:** Valentina Zapata.
+- **Estado:** Completada.
+
+**HU-24 — Ver ventas por día, semana y mes**
+**Como** dueño/administrador, **quiero** ver mis ventas agrupadas por día, semana o mes desde un mismo selector, **para** tomar decisiones con el nivel de detalle que necesite.
+
+- **Tareas:** agregación de ventas por día, semana (ISO) y mes (backend); selector Diario/Semanal/Mensual (frontend).
+- **Criterios de aceptación:** cada vista agrupa correctamente el total vendido según el periodo elegido.
+- **Estimación:** 3 puntos.
+- **Responsable:** Valentina Zapata (backend) / Jerónimo Ramírez (frontend).
+- **Estado:** Completada.
+
+**HU-25 — Analizar ganancia por distribuidor**
+**Como** dueño/administrador, **quiero** ver, por cada distribuidor, cuál producto le vendo más y qué ganancia me genera, **para** identificar mis distribuidores y productos más rentables.
+
+- **Tareas:** cálculo de producto top y ganancia por distribuidor (backend); campo "precio de venta" en Recetas (backend + frontend); tabla de análisis por distribuidor (frontend).
+- **Criterios de aceptación:** se muestra el producto más vendido y la ganancia total por distribuidor; sin precio de venta definido, la ganancia es $0 (no se inventa un margen).
+- **Estimación:** 5 puntos.
+- **Responsable:** Valentina Zapata.
+- **Estado:** Completada.
+
+**3. Resumen**
+
+| | Cantidad |
+|---|---|
+| Historias planeadas para Sprint 1 (originales) | 11 |
+| Historias nuevas agregadas durante Sprint 1 | 3 |
+| **Total completadas en Sprint 1** | **14** |
+| Historias que quedan en el backlog para sprints futuros | 11 (ver página Backlog) |
