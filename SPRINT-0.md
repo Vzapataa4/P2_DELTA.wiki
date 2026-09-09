@@ -1,4 +1,8 @@
-## SECCIÓN 1: GENERALIDADES DEL PROYECTO
+# SPRINT 0
+
+## DEFINICIÓN DEL PRODUCTO
+
+**SECCIÓN 1: GENERALIDADES DEL PROYECTO**
 
 **Descripción del problema y su solución software**
 
@@ -45,7 +49,7 @@ Nuestra solución es una plataforma web que centraliza inventario, ventas y cost
 - **MVP (Producto Mínimo Viable):** versión inicial del sistema con las funcionalidades esenciales, entregada este semestre.
 
 
-## SECCIÓN 2: DETERMINACIÓN DE NECESIDADES
+**SECCIÓN 2: DETERMINACIÓN DE NECESIDADES**
 
 **Requisitos Funcionales**
 
@@ -83,124 +87,87 @@ Nuestra solución es una plataforma web que centraliza inventario, ventas y cost
 **Craftybase** — software internacional de costeo e inventario para makers y pequeños productores, desde $99 USD/mes (plan anual). Diferenciador: Craftybase es genérico para "makers" (velas, joyería, alimentos, etc.), no está especializado en panaderías, no tiene enfoque de venta B2B a distribuidores, y su precio es alto para un negocio pequeño colombiano.
 
 
-## SECCIÓN 3: USER STORY MAPPING Y BACKLOG DEL PRODUCTO
+## DISEÑO DE LA ARQUITECTURA
 
-**Story Mapping**
+**Alcance**
+
+El MVP a desarrollar en el Sprint 1 cubre las funcionalidades priorizadas como esenciales: autenticación, gestión de inventario de insumos (registro, consulta y alertas de nivel mínimo), registro de ventas/pedidos con descuento automático de insumos, registro y costeo de recetas, panel de control con inventario/ventas/costos, y el asistente de IA para análisis de consumo histórico y recomendación de reabastecimiento.
+
+El resto de las funcionalidades identificadas en el backlog (gestión avanzada de usuarios y permisos, generación de facturas, historial de ventas y rankings de productos, sugerencia de recetas y marketing con IA, e integración con WhatsApp Business para distribuidores) no quedan descartadas del semestre: se desarrollarán en los sprints posteriores, una vez esté construido y validado el MVP inicial.
+
+**Dimensiones del sistema y Requisitos No Funcionales**
+
+- **Usuarios concurrentes esperados:** 1 a 3 (el dueño y uno o dos empleados) — es un sistema de uso interno para un solo negocio, no una plataforma masiva.
+- **Tiempos de respuesta:** menor a 2 segundos para operaciones normales (consultas, registros). Las recomendaciones de IA pueden tardar algunos segundos más (hasta 5s) por depender de una llamada a un servicio externo.
+- **Volumen de peticiones:** bajo, del orden de decenas de peticiones al día.
+- **Disponibilidad:** se espera disponibilidad durante el horario de operación del negocio; no se requiere alta disponibilidad crítica 24/7 para el MVP.
+- **Seguridad:** autenticación con usuario/contraseña, contraseñas almacenadas con hash, comunicación vía HTTPS.
+- **Usabilidad:** interfaz sencilla e intuitiva — requisito explícito del cliente (calificó su necesidad de simplicidad con 7/10), pensada para usuarios sin conocimientos técnicos.
+- **Accesibilidad:** la aplicación debe poder usarse desde cualquier dispositivo con navegador (diseño responsive), incluyendo celular.
+- **Escalabilidad:** no es crítica para el MVP, pero la arquitectura debe permitir escalar a más negocios en el futuro (modelo SaaS).
+
+**Modelado del Dominio**
+
+Entidades principales: Usuario, Venta, Distribuidor, Receta, RecetaInsumo (relación N:M entre Receta e Insumo), Insumo y Proveedor.
 
 <p align="center">
-  <img width="900" alt="Story Mapping" src="https://github.com/user-attachments/assets/f33e6d81-9c55-438b-9df8-afbaf3234ab5" />
+  <img width="850" alt="Modelado del Dominio" src="https://github.com/user-attachments/assets/046b89eb-0460-4527-ab6d-d94c2ebce717" />
 </p>
 
-**Backlog**
+**Descripción de los Componentes**
 
-**Sprint 1 Planning**
+- **Cliente Web (React + Vite + Tailwind CSS):** interfaz de usuario donde el dueño/empleado interactúa con el sistema (login, dashboard, formularios de inventario, ventas y recetas).
+- **API REST / Backend (Python + FastAPI):** contiene la lógica de negocio del sistema, dividida en dos módulos:
+  - **Módulo de Negocio:** gestión de inventario, ventas, recetas y costeo.
+  - **Módulo de IA:** analiza el consumo histórico y se comunica con la API de Claude para generar las recomendaciones de reabastecimiento en lenguaje natural.
+- **Base de Datos (PostgreSQL):** almacena usuarios, insumos, recetas, ventas y proveedores.
+- **API de Claude (Anthropic):** servicio externo de IA que el Módulo de IA consulta para generar las recomendaciones.
 
-**HU-01: Iniciar sesión**
+**Diagrama de Componentes del Sistema**
 
-**Tareas:** Diseñar pantalla de login · Implementar endpoint de autenticación · Validar credenciales y manejo de sesión · Conectar frontend con backend
+Se optó por una arquitectura cliente-servidor de 3 capas (presentación, lógica de negocio, datos), con un componente adicional que se comunica con un servicio externo de IA. Este diseño es adecuado para el bajo volumen de usuarios esperado, y facilita el desarrollo con un equipo pequeño al separar claramente las responsabilidades entre frontend y backend.
 
-**Criterios de aceptación:** El usuario puede ingresar con usuario/contraseña válidos y acceder al panel principal. Si las credenciales son incorrectas, se muestra un mensaje de error. La sesión se mantiene activa mientras navega.
+<p align="center">
+  <img width="800" alt="Diagrama de Componentes" src="https://github.com/user-attachments/assets/e5a8e295-cfc1-41ad-911f-39d981de9e70" />
+</p>
 
-**Estimación:** 3 puntos
 
-**Responsable:** Valentina (backend) y Jerónimo (frontend)
+## MOCKUPS
 
-**HU-02: Registrar insumos**
+[Mockup_LaAmassadera.html](https://github.com/user-attachments/files/30881496/Mockup_LaAmassadera.html)
 
-**Tareas:** Diseñar formulario de registro de insumo · Crear modelo de datos de insumo · Implementar endpoint para crear insumo · Conectar formulario con backend
+**Inicio de sesión**
 
-**Criterios de aceptación:** El usuario puede ingresar nombre, cantidad y unidad de un insumo, y este queda guardado y visible en el inventario.
+<p align="center">
+  <img width="700" alt="Inicio de sesión" src="https://github.com/user-attachments/assets/1b0b2733-f2af-4903-8d19-f943c2f45ec0">
+</p>
 
-**Estimación:** 3 puntos
+**Panel principal**
 
-**Responsable:** Valentina
+<p align="center">
+  <img width="700" alt="Panel principal" src="https://github.com/user-attachments/assets/7a35bdc2-80f9-461d-9e59-fbbada74e176">
+</p>
 
-**HU-03: Ver inventario actual**
+**Inventario**
 
-**Tareas:** Diseñar vista de tabla de inventario · Implementar endpoint de consulta · Conectar vista con backend
+<p align="center">
+  <img width="700" alt="Inventario" src="https://github.com/user-attachments/assets/832378d4-d163-4b49-9517-dc3e1f8fe1a0">
+</p>
 
-**Criterios de aceptación:** El usuario puede ver la lista de todos los insumos con su cantidad actual actualizada.
+**Registrar venta**
 
-**Estimación:** 2 puntos
+<p align="center">
+  <img width="700" alt="Registrar venta" src="https://github.com/user-attachments/assets/40ad1c9f-66c6-4dc2-b4ae-e5ff9842a078">
+</p>
 
-**Responsable:** Jerónimo
+**Recetas**
 
-**HU-04: Alerta de insumo bajo**
+<p align="center">
+  <img width="700" alt="Recetas" src="https://github.com/user-attachments/assets/f2b1a611-fba0-40cd-a1b4-cfd643623bd1">
+</p>
 
-**Tareas:** Definir umbral mínimo por insumo · Implementar lógica de detección · Diseñar componente visual de alerta · Mostrar alerta en el panel
+**Recomendaciones IA**
 
-**Criterios de aceptación:** Cuando un insumo cae por debajo del umbral definido, se muestra una alerta visible en el panel principal.
-
-**Estimación:** 3 puntos
-
-**Responsable:** Valentina (lógica) y Jerónimo (visual)
-
-**HU-05: Registrar venta / pedido**
-
-**Tareas:** Diseñar formulario de registro de venta · Crear modelo de datos de venta · Implementar endpoint para crear venta · Conectar formulario con backend
-
-**Criterios de aceptación:** El usuario puede registrar una venta indicando producto, cantidad y distribuidor, y esta queda guardada en el sistema.
-
-**Estimación:** 3 puntos
-
-**Responsable:** Valentina
-
-**HU-06: Descuento automático de insumos**
-
-**Tareas:** Relacionar receta-insumos con la venta registrada · Descontar cantidades del inventario al confirmar una venta · Validar inventario suficiente antes de confirmar
-
-**Criterios de aceptación:** Al registrar una venta, el inventario de insumos se actualiza automáticamente según la receta del producto vendido.
-
-**Estimación:** 5 puntos
-
-**Responsable:** Valentina
-
-**HU-07: Registrar receta**
-
-**Tareas:** Diseñar formulario de registro de receta · Crear modelo de datos de receta (insumos + cantidades) · Implementar endpoint para crear receta · Conectar formulario con backend
-
-**Criterios de aceptación:** El usuario puede crear una receta asociando insumos y sus cantidades necesarias, y esta queda guardada.
-
-**Estimación:** 3 puntos
-
-**Responsable:** Jerónimo (UI) y Valentina (backend)
-
-**HU-08: Calcular costo de receta**
-
-**Tareas:** Implementar lógica de cálculo de costo (suma de costo de insumos según cantidad) · Mostrar el costo calculado en la vista de receta
-
-**Criterios de aceptación:** Al ver una receta, el sistema muestra el costo total calculado automáticamente a partir del costo de sus insumos.
-
-**Estimación:** 3 puntos
-
-**Responsable:** Valentina
-
-**HU-09: Ver panel principal**
-
-**Tareas:** Diseñar layout del dashboard · Integrar tarjetas de inventario, ventas y costos · Conectar cada tarjeta con su endpoint
-
-**Criterios de aceptación:** Al iniciar sesión, el usuario ve un panel con resumen de inventario, ventas recientes y costos por receta.
-
-**Estimación:** 5 puntos
-
-**Responsable:** Jerónimo
-
-**HU-10: Analizar consumo histórico**
-
-**Tareas:** Recolectar y estructurar datos históricos de consumo de insumos · Implementar lógica de análisis de consumo (promedio, tendencia)
-
-**Criterios de aceptación:** El sistema procesa el historial de consumo de insumos y genera una estimación de consumo promedio por periodo.
-
-**Estimación:** 5 puntos
-
-**Responsable:** Valentina
-
-**HU-11: Recomendar reabastecimiento**
-
-**Tareas:** Definir lógica de recomendación (consumo histórico + stock actual) · Integrar con la API de Claude para generar el mensaje en lenguaje natural · Mostrar la recomendación en el panel
-
-**Criterios de aceptación:** El sistema muestra una recomendación de qué insumo reabastecer, cuánto y cuándo, basada en el análisis de consumo.
-
-**Estimación:** 5 puntos
-
-**Responsable:** Valentina
+<p align="center">
+  <img width="700" alt="Recomendaciones IA" src="https://github.com/user-attachments/assets/618059d6-fd1a-4546-97b8-19c9a3b3d845">
+</p>
