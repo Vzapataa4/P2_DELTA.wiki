@@ -178,15 +178,11 @@ Con mínimo un caso de "happy path" y un caso de flujo alterno por historia. Tod
 
 **Evidencia de ejecución**
 
-```text
 $ python3 -m pytest tests/ -v
-
 ...
+======================== 25 passed, 1 warning in ~2s ========================
 
-======================== 18 passed, 1 warning in ~2s =========================
-```
-
----
+25 de 25 casos de prueba automatizados pasaron (18 de las 11 historias originales + 7 de las mejoras del Acta de Compromiso del 5 de agosto de 2026, incluyendo el ajuste de precio de venta/ganancia real). No se encontraron errores ni comportamientos inesperados en esta ronda de ejecución; por lo tanto, no hay bugs reportados para el Sprint 1 al momento de esta entrega. Si en revisiones futuras algún caso falla, se debe crear un issue/bug en la herramienta de gestión de proyectos referenciando el CP que lo detectó, siguiendo la trazabilidad HU → CA → CP → bug.
 
 ## CALIDAD DEL SOFTWARE
 
