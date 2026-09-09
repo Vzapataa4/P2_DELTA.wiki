@@ -92,8 +92,8 @@ Con mínimo un caso de "happy path" y un caso de flujo alterno por historia. Tod
 
 | CP | Tipo | Caso de prueba (automatizado) | Resultado |
 |---|---|---|---|
-| CP-01.1 | Happy path | `test_hu01_login_exitoso_happy_path` | ✅ Pasó |
-| CP-01.2 | Alterno | `test_hu01_login_credenciales_invalidas_alterno` | ✅ Pasó |
+| CP-01.1 | Happy path | `test_hu01_login_exitoso_happy_path` | Pasó |
+| CP-01.2 | Alterno | `test_hu01_login_credenciales_invalidas_alterno` | Pasó |
 
 **HU-03 — Registrar insumos**
 
@@ -101,8 +101,8 @@ Con mínimo un caso de "happy path" y un caso de flujo alterno por historia. Tod
 
 | CP | Tipo | Caso de prueba (automatizado) | Resultado |
 |---|---|---|---|
-| CP-03.1 | Happy path | `test_hu03_registrar_insumo_happy_path` | ✅ Pasó |
-| CP-03.2 | Alterno | `test_hu03_insumo_duplicado_alterno` (rechaza con 409) | ✅ Pasó |
+| CP-03.1 | Happy path | `test_hu03_registrar_insumo_happy_path` | Pasó |
+| CP-03.2 | Alterno | `test_hu03_insumo_duplicado_alterno` (rechaza con 409) |  Pasó |
 
 **HU-04 — Ver inventario actual**
 
@@ -110,8 +110,8 @@ Con mínimo un caso de "happy path" y un caso de flujo alterno por historia. Tod
 
 | CP | Tipo | Caso de prueba (automatizado) | Resultado |
 |---|---|---|---|
-| CP-04.1 | Happy path | `test_hu04_ver_inventario_happy_path` | ✅ Pasó |
-| CP-04.2 | Alterno | `test_hu04_inventario_sin_autenticacion_alterno` (401 sin token) | ✅ Pasó |
+| CP-04.1 | Happy path | `test_hu04_ver_inventario_happy_path` | Pasó |
+| CP-04.2 | Alterno | `test_hu04_inventario_sin_autenticacion_alterno` (401 sin token) | Pasó |
 
 **HU-05 — Alerta de insumo bajo**
 
@@ -119,8 +119,8 @@ Con mínimo un caso de "happy path" y un caso de flujo alterno por historia. Tod
 
 | CP | Tipo | Caso de prueba (automatizado) | Resultado |
 |---|---|---|---|
-| CP-05.1 | Happy path | `test_hu05_alerta_insumo_bajo_happy_path` | ✅ Pasó |
-| CP-05.2 | Alterno | `test_hu05_insumo_con_stock_suficiente_no_genera_alerta_alterno` | ✅ Pasó |
+| CP-05.1 | Happy path | `test_hu05_alerta_insumo_bajo_happy_path` | Pasó |
+| CP-05.2 | Alterno | `test_hu05_insumo_con_stock_suficiente_no_genera_alerta_alterno` | Pasó |
 
 **HU-09 — Registrar venta / pedido**
 
@@ -128,8 +128,8 @@ Con mínimo un caso de "happy path" y un caso de flujo alterno por historia. Tod
 
 | CP | Tipo | Caso de prueba (automatizado) | Resultado |
 |---|---|---|---|
-| CP-09.1 | Happy path | `test_hu09_hu10_registrar_venta_descuenta_insumo_happy_path` | ✅ Pasó |
-| CP-09.2 | Alterno | `test_hu09_empleado_no_puede_registrar_venta_alterno` (403 por rol) | ✅ Pasó |
+| CP-09.1 | Happy path | `test_hu09_hu10_registrar_venta_descuenta_insumo_happy_path` | Pasó |
+| CP-09.2 | Alterno | `test_hu09_empleado_no_puede_registrar_venta_alterno` (403 por rol) | Pasó |
 
 **HU-10 — Descuento automático de insumos**
 
@@ -137,8 +137,8 @@ Con mínimo un caso de "happy path" y un caso de flujo alterno por historia. Tod
 
 | CP | Tipo | Caso de prueba (automatizado) | Resultado |
 |---|---|---|---|
-| CP-10.1 | Happy path | `test_hu09_hu10_registrar_venta_descuenta_insumo_happy_path` (verifica el delta exacto de insumo) | ✅ Pasó |
-| CP-10.2 | Alterno | `test_hu10_venta_con_insumo_insuficiente_no_registra_alterno` | ✅ Pasó |
+| CP-10.1 | Happy path | `test_hu09_hu10_registrar_venta_descuenta_insumo_happy_path` (verifica el delta exacto de insumo) | Pasó |
+| CP-10.2 | Alterno | `test_hu10_venta_con_insumo_insuficiente_no_registra_alterno` | Pasó |
 
 **HU-13 — Registrar receta**
 
@@ -146,8 +146,8 @@ Con mínimo un caso de "happy path" y un caso de flujo alterno por historia. Tod
 
 | CP | Tipo | Caso de prueba (automatizado) | Resultado |
 |---|---|---|---|
-| CP-13.1 | Happy path | `test_hu13_registrar_receta_happy_path` | ✅ Pasó |
-| CP-13.2 | Alterno | `test_hu13_receta_con_insumo_inexistente_alterno` (400, no crea receta parcial) | ✅ Pasó |
+| CP-13.1 | Happy path | `test_hu13_registrar_receta_happy_path` | Pasó |
+| CP-13.2 | Alterno | `test_hu13_receta_con_insumo_inexistente_alterno` (400, no crea receta parcial) | Pasó |
 
 **HU-14 — Calcular costo de receta**
 
@@ -155,8 +155,8 @@ Con mínimo un caso de "happy path" y un caso de flujo alterno por historia. Tod
 
 | CP | Tipo | Caso de prueba | Resultado |
 |---|---|---|---|
-| CP-14.1 | Happy path | `test_hu14_costo_receta_coincide_con_suma_de_insumos_happy_path` (receta con 9 insumos distintos) | ✅ Pasó |
-| CP-14.2 | Alterno | `test_hu13_receta_con_insumo_inexistente_alterno` — una receta con un insumo inválido no debe generar un costo calculado sobre datos inconsistentes (la operación se rechaza completa) | ✅ Pasó |
+| CP-14.1 | Happy path | `test_hu14_costo_receta_coincide_con_suma_de_insumos_happy_path` (receta con 9 insumos distintos) | Pasó |
+| CP-14.2 | Alterno | `test_hu13_receta_con_insumo_inexistente_alterno` — una receta con un insumo inválido no debe generar un costo calculado sobre datos inconsistentes (la operación se rechaza completa) | Pasó |
 
 **HU-16 — Ver panel principal**
 
@@ -164,8 +164,8 @@ Con mínimo un caso de "happy path" y un caso de flujo alterno por historia. Tod
 
 | CP | Tipo | Caso de prueba (automatizado) | Resultado |
 |---|---|---|---|
-| CP-16.1 | Happy path | `test_hu16_panel_principal_happy_path` | ✅ Pasó |
-| CP-16.2 | Alterno | `test_hu16_panel_principal_requiere_admin_alterno` (403 para empleado) | ✅ Pasó |
+| CP-16.1 | Happy path | `test_hu16_panel_principal_happy_path` | Pasó |
+| CP-16.2 | Alterno | `test_hu16_panel_principal_requiere_admin_alterno` (403 para empleado) | Pasó |
 
 **HU-19 — Analizar consumo histórico / HU-20 — Recomendar reabastecimiento**
 
@@ -173,8 +173,8 @@ Con mínimo un caso de "happy path" y un caso de flujo alterno por historia. Tod
 
 | CP | Tipo | Caso de prueba (automatizado) | Resultado |
 |---|---|---|---|
-| CP-19.1 | Happy path | `test_hu19_hu20_recomendaciones_fallback_sin_api_key_happy_path` | ✅ Pasó |
-| CP-19.2 | Alterno | `test_hu20_sin_insumos_bajos_no_hay_recomendaciones_alterno` (lista vacía si no hay alertas) | ✅ Pasó |
+| CP-19.1 | Happy path | `test_hu19_hu20_recomendaciones_fallback_sin_api_key_happy_path` | Pasó |
+| CP-19.2 | Alterno | `test_hu20_sin_insumos_bajos_no_hay_recomendaciones_alterno` (lista vacía si no hay alertas) | Pasó |
 
 **Evidencia de ejecución**
 
