@@ -1,4 +1,6 @@
 
+# SPRINT 1
+
 ## CASO DE NEGOCIO
 
 **La Amassadera Inteligente**
@@ -178,3 +180,43 @@ Con mínimo un caso de "happy path" y un caso de flujo alterno por historia. Tod
 $ python3 -m pytest tests/ -v
 ...
 ======================== 18 passed, 1 warning in ~2s =========================
+
+
+# Calidad del Software
+
+**Estándar de nombramiento**
+
+**Backend (Python):** se sigue [PEP 8](https://peps.python.org/pep-0008/), el estándar oficial del lenguaje — `snake_case` para funciones, variables y módulos; `PascalCase` para clases (modelos SQLAlchemy y esquemas Pydantic); constantes en `MAYUSCULAS_CON_GUION_BAJO` (ej. `DATABASE_URL`, `SECRET_KEY`).
+
+**Frontend (React):** se sigue la convención estándar de la comunidad React — `PascalCase` para componentes y sus archivos (`Dashboard.jsx`, `Layout.jsx`), `camelCase` para funciones, variables y props.
+
+Se eligió PEP 8 y las convenciones de React por ser los estándares oficiales/más adoptados de cada tecnología del stack (ver RNF Ampliados y el Diagrama de Componentes), evitando inventar una convención propia que el equipo tendría que documentar y hacer cumplir manualmente.
+
+**Análisis estático de código**
+
+**Backend:** [ruff](https://docs.astral.sh/ruff/), configurado en `backend/pyproject.toml`. Se eligió por ser el linter estándar de facto para proyectos Python modernos: es más rápido que alternativas como flake8 o pylint, e incluye por defecto reglas de estilo (PEP 8), errores comunes (`F`), e imports mal organizados (`I`). Se activó además el plugin `pep8-naming` (regla `N`), que **hace cumplir automáticamente el estándar de nombramiento** — si alguien nombra una clase en `snake_case` o una función en `PascalCase`, `ruff check` falla.
+
+```bash
+cd backend && ruff check .
+```
+
+**Frontend:** [oxlint](https://oxc.rs/docs/guide/usage/linter.html), incluido por defecto en la plantilla de Vite + React usada para este proyecto. Se mantuvo la configuración recomendada del propio framework en vez de introducir una herramienta adicional, priorizando simplicidad para un equipo de dos personas.
+
+\`\`\`bash
+cd frontend && npm run lint
+\`\`\`
+
+Ambas herramientas se ejecutan también automáticamente en el pipeline de integración continua (ver más abajo), por lo que el estándar de nombramiento **no depende de que alguien se acuerde de correr el linter manualmente**.
+
+**Branching strategy**
+
+Se adoptó **GitHub Flow**: una rama `main` siempre desplegable, y una rama corta por funcionalidad (`feature/nombre-de-la-historia`) que se fusiona a `main` mediante Pull Request una vez revisada. Se eligió sobre alternativas como GitFlow por ser más simple y suficiente para un equipo de dos integrantes y un ciclo de sprints cortos — GitFlow agrega ramas de *release* y *hotfix* pensadas para equipos y ciclos de despliegue más grandes, que no aportan valor a este proyecto y sí añaden fricción.
+
+**Integración continua**
+
+Se configuró un pipeline en GitHub Actions (`.github/workflows/ci.yml`) que se ejecuta en cada push y cada Pull Request hacia `main`:
+
+- **Backend:** instala dependencias, corre `ruff check .` (análisis estático) y `pytest tests/ -v` (18 casos de prueba, ver página de Casos de Prueba).
+- **Frontend:** instala dependencias, corre `npm run lint` (oxlint) y `npm run build` (valida que el proyecto compile sin errores).
+
+Recomendación para el equipo: en la configuración del repositorio en GitHub (Settings → Branches → Branch protection rules), activar "Require status checks to pass before merging" sobre la rama `main`, para que un Pull Request no se pueda fusionar si el pipeline falla — esto bloquea automáticamente código que rompa las pruebas o el build, sin depender de que alguien lo revise manualmente.
