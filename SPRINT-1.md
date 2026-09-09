@@ -1,0 +1,180 @@
+
+## CASO DE NEGOCIO
+
+**La Amassadera Inteligente**
+
+Primera versión (Sprint 1): secciones 1 a 3, según el "Esquema del Caso de Negocio" del curso. Las secciones de Finanzas y Riesgos (Sprint 2) y Viabilidad (Sprint 3) se desarrollarán en las siguientes entregas.
+
+**Sección 1. Descripción del Negocio**
+
+**Descripción del negocio**
+
+La Amassadera es una panadería familiar de canal cerrado: no vende directamente al público, sino que produce pan y otros productos horneados para distribuidores (supermercados y tiendas) que luego los ofrecen al consumidor final. El negocio es liderado por Mauricio Acosta Zapata, quien concentra hoy la planeación de producción, la compra de insumos, y el seguimiento de ventas a sus distribuidores.
+
+Actualmente, todo el control operativo —inventario de insumos, registro de ventas y costeo de cada receta— se lleva de forma manual en hojas de Excel independientes entre sí, sin ninguna herramienta que las integre o que apoye la toma de decisiones a partir de esos datos.
+
+**Misión y Visión**
+
+**Misión:** Producir pan de calidad de forma consistente y rentable para nuestros distribuidores, sustentando cada decisión de compra, producción y precio en información real del negocio, no solo en la experiencia y memoria del dueño.
+
+**Visión:** Ser una panadería de canal cerrado que opera con la misma disciplina de datos que un negocio de mayor escala, usando tecnología para eliminar el desperdicio de insumos, conocer la rentabilidad real de cada producto, y anticipar decisiones de reabastecimiento y producción en lugar de reaccionar ante ellas.
+
+**Coherencia con la solución propuesta:** La Amassadera Inteligente materializa directamente esta visión: centraliza inventario, ventas y costeo en un solo sistema, y añade un asistente de IA que apoya justamente las decisiones que hoy se toman de forma reactiva (cuándo reabastecer, qué producir, cómo impulsar ventas). No es una herramienta genérica de contabilidad — está construida alrededor del flujo real de una panadería de canal cerrado.
+
+
+**Sección 2. Análisis del Mercado**
+
+**Investigación de mercado**
+
+Hoy, negocios como La Amassadera resuelven este problema de una de estas formas, sin que ninguna cubra completamente la necesidad:
+
+- **Hojas de cálculo (Excel) manuales:** la alternativa más común en panaderías pequeñas y familiares. Requieren actualización constante, no ofrecen alertas ni predicción, y son propensas a errores humanos.
+- **Software genérico de contabilidad e inventario** (ej. Alegra, Siigo, sistemas POS básicos): resuelven facturación y conteo de stock general, pero no conectan un insumo con la receta que lo consume ni con el costo real de producción, y no ofrecen recomendaciones de reabastecimiento basadas en consumo histórico.
+- **Experiencia y memoria del dueño:** muchas decisiones de compra y producción se toman por intuición acumulada en años de operación, sin respaldo sistemático de datos.
+
+Ninguna de estas alternativas conecta de forma automática receta → insumo → costo → venta, ni incorpora un asistente de IA que analice el consumo real del negocio.
+
+**Segmentación del mercado**
+
+El mercado objetivo son las **panaderías pequeñas y medianas de canal cerrado** en Colombia: negocios que no venden al consumidor final directamente, sino que producen para distribuidores (supermercados, tiendas, minimercados). Dentro de este segmento se identifican dos necesidades particulares:
+
+- Negocios **familiares o de pocos empleados**, donde una sola persona (típicamente el dueño) concentra la gestión de inventario, ventas y costeo, y no cuenta con un equipo administrativo dedicado a esas tareas.
+- Negocios que **ya tienen recetas estandarizadas** (fichas técnicas de producción), pero no las conectan con el control de inventario ni con el costeo real, perdiendo visibilidad de su rentabilidad por producto.
+
+**Clientes objetivo**
+
+El cliente objetivo es el **dueño o administrador** de una panadería de canal cerrado: la persona responsable de decidir qué comprar, qué producir y a quién vender. Este perfil de cliente:
+
+- Dedica tiempo considerable a tareas administrativas manuales (actualizar Excel, calcular costos a mano) que le restan tiempo a la producción y a la relación con sus distribuidores.
+- Prefiere herramientas simples y directamente aplicables a su operación diaria, sobre software genérico que requiere adaptar su proceso a la herramienta.
+- Valora especialmente evitar el desperdicio de insumos y no quedarse sin materiales a mitad de producción — ambos problemas con impacto económico directo e inmediato en su negocio.
+
+Un segundo perfil, secundario, es el **personal de producción**, que necesita consultar la disponibilidad de insumos sin necesitar acceso a la información financiera del negocio (ver HU-08 y la sección de Roles y permisos en RNF Ampliados).
+
+
+**Sección 3. Producto o Servicio**
+
+**Descripción del producto**
+
+La Amassadera Inteligente es una aplicación web que integra tres funciones operativas del negocio —gestión de inventario, registro de ventas y costeo de recetas— en un solo sistema, y añade un módulo de inteligencia artificial que analiza el consumo histórico para recomendar reabastecimiento, sugerir recetas a producir, e identificar oportunidades básicas de marketing con los distribuidores.
+
+El producto de software apoya directamente **la distribución de bienes** de La Amassadera: no vende ni gestiona el software como el producto final del negocio, sino que es la herramienta que sustenta y hace más eficiente la operación de producción y venta a distribuidores que ya existe.
+
+**Propuesta de valor**
+
+La propuesta de valor de La Amassadera Inteligente se conecta directamente con las épicas del backlog del producto:
+
+| Atributo de la propuesta de valor | Épica relacionada | Historias de usuario |
+|---|---|---|
+| Control de acceso simple y diferenciado por rol | Autenticarse | HU-01, HU-02 |
+| Visibilidad en tiempo real del inventario y alertas antes de quedarse sin insumos | Gestionar Inventario | HU-03, HU-04, HU-05 |
+| Registro de ventas sin doble digitación: el inventario se actualiza solo | Registrar Ventas | HU-09, HU-10 |
+| Conocimiento real del costo y la rentabilidad de cada producto | Costear Recetas | HU-13, HU-14 |
+| Una sola vista del estado del negocio, sin cruzar hojas de Excel | Panel de Control | HU-16 |
+| Decisiones de reabastecimiento y producción basadas en datos, no en memoria | Recomendaciones IA | HU-19, HU-20 |
+
+Esta tabla es la misma narrativa que sustenta el Sprint 1: cada beneficio que se le promete al cliente en el caso de negocio corresponde a una historia de usuario ya construida y probada en el MVP, evitando que la propuesta de valor sea una promesa de marketing desconectada de lo que el producto realmente hace.
+
+
+## CASOS DE PRUEBA
+
+**Conexión HU → Criterio de Aceptación (CA) → Caso de Prueba (CP)**
+
+Con mínimo un caso de "happy path" y un caso de flujo alterno por historia. Todos los casos automatizados están en `backend/tests/test_api.py` y se ejecutaron con `pytest` (18/18 pasando — ver captura/log de ejecución adjunto en el repositorio).
+
+**HU-01 — Iniciar sesión**
+
+**CA:** Dado un usuario registrado, cuando ingresa su correo y contraseña correctos, debe recibir un token de acceso y entrar al sistema; cuando la contraseña es incorrecta, debe recibir un error claro y no debe entrar.
+
+| CP | Tipo | Caso de prueba (automatizado) | Resultado |
+|---|---|---|---|
+| CP-01.1 | Happy path | `test_hu01_login_exitoso_happy_path` | ✅ Pasó |
+| CP-01.2 | Alterno | `test_hu01_login_credenciales_invalidas_alterno` | ✅ Pasó |
+
+**HU-03 — Registrar insumos**
+
+**CA:** Dado que un administrador quiere registrar un insumo nuevo, cuando envía nombre y cantidad válidos, el insumo debe quedar creado y visible en el inventario; cuando el insumo ya existe, no debe crear un duplicado.
+
+| CP | Tipo | Caso de prueba (automatizado) | Resultado |
+|---|---|---|---|
+| CP-03.1 | Happy path | `test_hu03_registrar_insumo_happy_path` | ✅ Pasó |
+| CP-03.2 | Alterno | `test_hu03_insumo_duplicado_alterno` (rechaza con 409) | ✅ Pasó |
+
+**HU-04 — Ver inventario actual**
+
+**CA:** Dado un usuario autenticado, cuando consulta el inventario, debe ver todos los insumos con su cantidad actual; cuando no está autenticado, debe ser rechazado.
+
+| CP | Tipo | Caso de prueba (automatizado) | Resultado |
+|---|---|---|---|
+| CP-04.1 | Happy path | `test_hu04_ver_inventario_happy_path` | ✅ Pasó |
+| CP-04.2 | Alterno | `test_hu04_inventario_sin_autenticacion_alterno` (401 sin token) | ✅ Pasó |
+
+**HU-05 — Alerta de insumo bajo**
+
+**CA:** Dado un insumo cuya cantidad disponible es menor a su nivel mínimo, cuando se consulta el inventario, debe marcarse como "bajo"; cuando la cantidad es suficiente, no debe marcarse.
+
+| CP | Tipo | Caso de prueba (automatizado) | Resultado |
+|---|---|---|---|
+| CP-05.1 | Happy path | `test_hu05_alerta_insumo_bajo_happy_path` | ✅ Pasó |
+| CP-05.2 | Alterno | `test_hu05_insumo_con_stock_suficiente_no_genera_alerta_alterno` | ✅ Pasó |
+
+**HU-09 — Registrar venta / pedido**
+
+**CA:** Dado un administrador con una receta válida, cuando registra una venta con distribuidor, producto y cantidad, la venta debe quedar guardada; cuando el usuario tiene rol de empleado, la acción debe rechazarse.
+
+| CP | Tipo | Caso de prueba (automatizado) | Resultado |
+|---|---|---|---|
+| CP-09.1 | Happy path | `test_hu09_hu10_registrar_venta_descuenta_insumo_happy_path` | ✅ Pasó |
+| CP-09.2 | Alterno | `test_hu09_empleado_no_puede_registrar_venta_alterno` (403 por rol) | ✅ Pasó |
+
+**HU-10 — Descuento automático de insumos**
+
+**CA:** Dado que se registra una venta de N unidades de un producto, cuando se guarda la venta, cada insumo de la receta debe descontarse del inventario multiplicado por N; cuando no hay insumo suficiente, la venta no debe registrarse ni modificar el inventario.
+
+| CP | Tipo | Caso de prueba (automatizado) | Resultado |
+|---|---|---|---|
+| CP-10.1 | Happy path | `test_hu09_hu10_registrar_venta_descuenta_insumo_happy_path` (verifica el delta exacto de insumo) | ✅ Pasó |
+| CP-10.2 | Alterno | `test_hu10_venta_con_insumo_insuficiente_no_registra_alterno` | ✅ Pasó |
+
+**HU-13 — Registrar receta**
+
+**CA:** Dado un administrador, cuando registra una receta con al menos un insumo existente, la receta debe quedar creada; cuando referencia un insumo que no existe, debe rechazarse sin crear nada.
+
+| CP | Tipo | Caso de prueba (automatizado) | Resultado |
+|---|---|---|---|
+| CP-13.1 | Happy path | `test_hu13_registrar_receta_happy_path` | ✅ Pasó |
+| CP-13.2 | Alterno | `test_hu13_receta_con_insumo_inexistente_alterno` (400, no crea receta parcial) | ✅ Pasó |
+
+**HU-14 — Calcular costo de receta**
+
+**CA:** Dado que una receta tiene varios insumos con distintos costos unitarios, cuando se consulta la receta, el costo total debe ser exactamente la suma de (cantidad × costo unitario) de cada insumo.
+
+| CP | Tipo | Caso de prueba | Resultado |
+|---|---|---|---|
+| CP-14.1 | Happy path | `test_hu14_costo_receta_coincide_con_suma_de_insumos_happy_path` (receta con 9 insumos distintos) | ✅ Pasó |
+| CP-14.2 | Alterno | `test_hu13_receta_con_insumo_inexistente_alterno` — una receta con un insumo inválido no debe generar un costo calculado sobre datos inconsistentes (la operación se rechaza completa) | ✅ Pasó |
+
+**HU-16 — Ver panel principal**
+
+**CA:** Dado un administrador autenticado, cuando consulta el panel principal, debe recibir ventas de hoy, insumos en alerta y recetas registradas; cuando el usuario es empleado, debe rechazarse (información financiera reservada al administrador).
+
+| CP | Tipo | Caso de prueba (automatizado) | Resultado |
+|---|---|---|---|
+| CP-16.1 | Happy path | `test_hu16_panel_principal_happy_path` | ✅ Pasó |
+| CP-16.2 | Alterno | `test_hu16_panel_principal_requiere_admin_alterno` (403 para empleado) | ✅ Pasó |
+
+**HU-19 — Analizar consumo histórico / HU-20 — Recomendar reabastecimiento**
+
+**CA:** Dado uno o más insumos por debajo de su nivel mínimo, cuando se solicitan recomendaciones, el sistema debe devolver una sugerencia por cada insumo en alerta (por IA si está configurada, o por regla local si no); cuando ningún insumo está en alerta, no debe devolver recomendaciones.
+
+| CP | Tipo | Caso de prueba (automatizado) | Resultado |
+|---|---|---|---|
+| CP-19.1 | Happy path | `test_hu19_hu20_recomendaciones_fallback_sin_api_key_happy_path` | ✅ Pasó |
+| CP-19.2 | Alterno | `test_hu20_sin_insumos_bajos_no_hay_recomendaciones_alterno` (lista vacía si no hay alertas) | ✅ Pasó |
+
+**Evidencia de ejecución**
+
+```text
+$ python3 -m pytest tests/ -v
+...
+======================== 18 passed, 1 warning in ~2s =========================
