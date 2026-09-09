@@ -171,31 +171,7 @@ Se optó por una arquitectura cliente-servidor de 3 capas (presentación, lógic
   <img width="700" alt="Recomendaciones IA" src="https://github.com/user-attachments/assets/618059d6-fd1a-4546-97b8-19c9a3b3d845">
 </p>
 
-**SEGURIDAD**
-
-- Autenticación con JWT (tokens de 8 horas)
-- Autorización RBAC (Admin/Empleado) con validación backend
-- Contraseñas hasheadas con bcrypt (12 rondas)
-- Manejo de secretos con variables de entorno
-
-**MANEJO DE FALLOS**
-
-- API de Claude falla → Sistema sigue operando sin recomendaciones (no bloquea negocio)
-- BD no disponible → Error genérico al usuario, logs detallados
-- Timeouts de red → Frontend reintentos automáticos
-- Logging exhaustivo con niveles (DEBUG, INFO, WARNING, ERROR, CRITICAL)
-
- **PRIVACIDAD & IA**
-
-- Datos anonimizados enviados a Claude (sin correos, sin precios, sin identidad del usuario)
-- Retención de datos: Logs rotan cada 7 días, se eliminan a los 3 meses
-- Conformidad: GDPR + Ley LSCA colombiana
-- Auditoría: Tabla de eventos registra quién hizo qué y cuándo
-
-**MATRIZ DE ALINEACIÓN**
-
-Conecta cada requisito funcional (RF-01 a RF-10) con el mecanismo de seguridad real implementado en la arquitectura.
-
+## Introducción
 
 A nivel técnico, la arquitectura de La Amassadera Inteligente debe garantizar que el sistema sea seguro, confiable y respetuoso con la privacidad de los datos del cliente. Esta sección documenta los mecanismos de seguridad, gestión de roles, estrategias de tolerancia a fallos y consideraciones de privacidad asociadas al uso de la IA, alineándose explícitamente con los requisitos del producto y las mejores prácticas de seguridad.
 
@@ -221,16 +197,6 @@ A nivel técnico, la arquitectura de La Amassadera Inteligente debe garantizar q
 - sessionStorage se borra al cerrar pestaña del navegador (mejor que localStorage)
 - Contraseñas nunca viajan en texto plano ni se almacenan sin hash
 
-**Código relevante:**
-```python
-# backend/app/auth.py
-def create_access_token(data: dict) -> str:
-    to_encode = data.copy()
-    expire = datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
-    to_encode.update({"exp": expire})
-    return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
-```
-
 ### 1.2 Autorización (Control de Acceso)
 
 **Modelo:** Role-Based Access Control (RBAC) con dos roles iniciales:
@@ -243,24 +209,8 @@ def create_access_token(data: dict) -> str:
 **Implementación técnica:**
 - Modelo `RolUsuario` enum: `ADMIN`, `EMPLEADO` (extensible para Sprint 2)
 - Cada Usuario tiene un campo `rol` en la BD
-- Endpoint protegido valida rol antes de procesar:
-```python
-def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)) -> Usuario:
-    try:
-        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-        correo = payload.get("sub")
-        if correo is None: raise HTTPException(status_code=401)
-        user = db.query(Usuario).filter_by(correo=correo).first()
-        if not user: raise HTTPException(status_code=401)
-        return user
-    except JWTError:
-        raise HTTPException(status_code=401, detail="Token inválido")
-
-def require_admin(user: Usuario = Depends(get_current_user)) -> Usuario:
-    if user.rol != RolUsuario.ADMIN:
-        raise HTTPException(status_code=403, detail="Requiere permisos de administrador")
-    return user
-```
+- Endpoints protegidos validan rol antes de procesar
+- Solo usuarios autenticados pueden acceder a datos sensibles
 
 **Validación en frontend:**
 - Rutas protegidas redirigen a login si `session.token` no existe
@@ -286,10 +236,10 @@ def require_admin(user: Usuario = Depends(get_current_user)) -> Usuario:
 **Comportamiento esperado:**
 - El sistema **NO bloquea** operaciones de negocio (inventario, ventas, recetas)
 - Las recomendaciones de IA son **opcionales**, no críticas
-- Al llamar `/api/ia/recomendaciones` y fallar Claude, el backend:
+- Al llamar `/api/ia/recomendaciones` y fallar Claude:
   1. Captura la excepción
   2. Registra el error en logs
-  3. Retorna respuesta HTTP 200 con campo `recomendaciones: null` y `error: "Servicio de IA no disponible. Intenta más tarde."`
+  3. Retorna respuesta HTTP 200 con `recomendaciones: null` y mensaje de error al usuario
 
 #### 2.1.2 Fallo de la Base de Datos
 
@@ -297,15 +247,17 @@ def require_admin(user: Usuario = Depends(get_current_user)) -> Usuario:
 
 **Comportamiento esperado:**
 - El servidor retorna HTTP 500 con mensaje genérico (no expone detalles técnicos)
-- Logs registran el error con stack trace completo
+- Logs registran el error con stack trace completo en archivos protegidos
 - Cliente muestra: "Error del servidor. Intenta de nuevo más tarde."
+- Los administradores pueden consultar logs para diagnóstico
 
 #### 2.1.3 Fallo de Red (Timeout en Cliente)
 
 **Escenario:** El cliente pierde conexión o el servidor tarda más de 30 segundos.
 
 **Comportamiento esperado:**
-- Fetch timeout en cliente (frontend configura timeout de 30 segundos)
+- Frontend configura timeout de 30 segundos en cada request
+- Si el servidor tarda más, se aborta la solicitud
 - Se muestra error al usuario: "No se pudo conectar con el servidor..."
 - Usuario puede reintentar la operación
 
@@ -318,6 +270,9 @@ def require_admin(user: Usuario = Depends(get_current_user)) -> Usuario:
 - Descripción del error
 - Stack trace (excepto errores esperados)
 
+**Archivo de logs rotativo:** Se preservan 5 archivos de 10MB cada uno, eliminando logs > 3 meses
+
+---
 
 ## 3. PRIVACIDAD Y USO RESPONSABLE DE IA
 
@@ -336,26 +291,8 @@ def require_admin(user: Usuario = Depends(get_current_user)) -> Usuario:
 - Identidad del distribuidor o cliente
 - Detalles de proveedores (contactos, negociaciones)
 - Contraseñas o tokens
-  
-    # Prompt sin información personal ni financiera
-    prompt = f"""
-    Analiza estos datos de inventario y consumo de una panadería:
-    
-    Consumo últimos 30 días:
-    {json.dumps(insumos_resumen, indent=2)}
-    
-    Niveles actuales de inventario:
-    {json.dumps(inventario_resumen, indent=2)}
-    
-    Recomendaciones:
-    1. ¿Qué insumos están por debajo del nivel mínimo?
-    2. ¿Cuándo se debe reabastecer, según el consumo histórico?
-    3. ¿Hay patrones de consumo que sugieran cambios en producción?
-    
-    Responde en español, de forma clara y accionable.
-    """
-    return prompt
-```
+
+**Proceso:** Los datos se anonimalizan en el backend antes de ser enviados al modelo de IA, garantizando que Claude solo ve información agregada y sin identificadores personales.
 
 ### 3.2 Retención y Eliminación de Datos
 
@@ -380,10 +317,12 @@ def require_admin(user: Usuario = Depends(get_current_user)) -> Usuario:
 - Consentimiento: Se requiere aceptación de política de privacidad al registrarse
 
 **Normativa colombiana (LSCA - Ley de Servicio de Ciberseguridad):**
-- Datos personales encriptados en tránsito (HTTPS obligatorio)
+- Datos personales encriptados en tránsito (HTTPS obligatorio en producción)
 - Contraseñas hasheadas (bcrypt, nunca en texto plano)
 - Logs de acceso se preservan para auditoría
 - Acceso a datos limitado a personal autorizado (roles ADMIN)
+
+---
 
 ## 4. GESTIÓN DE SECRETOS Y CONFIGURACIÓN SENSIBLE
 
@@ -397,6 +336,14 @@ def require_admin(user: Usuario = Depends(get_current_user)) -> Usuario:
 | `DATABASE_URL` | Conexión a BD | `.env` local |
 | `CORS_ORIGINS` | Dominios permitidos | `.env` local |
 
+**Archivo `.env.example` (sin valores sensibles):**
+```
+SECRET_KEY=your-secret-key-here
+ANTHROPIC_API_KEY=your-api-key-here
+DATABASE_URL=sqlite:///./amassadera.db
+CORS_ORIGINS=http://localhost:5173
+ENV=development
+```
 
 ### 4.2 Auditoría de Acceso
 
@@ -407,6 +354,9 @@ def require_admin(user: Usuario = Depends(get_current_user)) -> Usuario:
 - Llamadas a IA (cuándo se hizo, qué entrada se envió)
 - Acceso a reportes financieros
 
+**Tabla de auditoría:** Registra usuario, tipo de evento, descripción, datos antiguos/nuevos, IP de origen y timestamp para trazabilidad completa de operaciones sensibles.
+
+---
 
 ## 5. MATRIZ DE SEGURIDAD: REQUISITOS DEL PRODUCTO ALINEADOS CON ARQUITECTURA
 
@@ -423,9 +373,31 @@ def require_admin(user: Usuario = Depends(get_current_user)) -> Usuario:
 | RF-09: Múltiples usuarios + roles | Autorización | RBAC con validación en frontend (UX) y backend (seguridad real) |
 | RF-10: Análisis por proveedor | Autorización | Solo ADMIN accede a reportes financieros por proveedor |
 
+---
+
+## 6. PLAN DE MEJORA PARA SPRINTS POSTERIORES
+
+### Sprint 2:
+- [ ] Two-Factor Authentication (2FA) para ADMIN
+- [ ] Historial de cambios detallado (quién editó qué insumo, cuándo)
+- [ ] Encriptación de base de datos en reposo
+- [ ] Límite de intentos de login fallidos (3 intentos → bloqueo 15 min)
+
+### Sprint 3:
+- [ ] Integración con WhatsApp Business (requiere validación de números)
+- [ ] Cumplimiento GDPR completo (export de datos, derecho al olvido)
+- [ ] Multi-tenant SaaS (aislamiento de datos por negocio)
+
+### Sprint 4:
+- [ ] Certificado SSL/TLS automatizado (Let's Encrypt)
+- [ ] Backup automatizado cifrado
+- [ ] Penetration testing (auditoría externa de seguridad)
+
+---
 
 ## Conclusión
 
 La arquitectura de La Amassadera Inteligente está diseñada para ser segura, resiliente y respetuosa con la privacidad desde el MVP. Cada decisión técnica (JWT, bcrypt, validación en backend, datos anonimizados para IA) está justificada por un requisito del producto o una mejor práctica de seguridad. Los mecanismos de manejo de fallos garantizan que el sistema siga operativo aunque componentes externos (Claude, BD) fallen temporalmente, minimizando la interrupción del negocio.
 
 La combinación de autenticación robusta, autorización basada en roles, registro exhaustivo de auditoría y minimización de datos personales asegura que el sistema cumpla con estándares de seguridad y privacidad esperados para una aplicación que maneja datos financieros y operativos de un negocio real.
+
