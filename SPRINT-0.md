@@ -170,3 +170,21 @@ Se optó por una arquitectura cliente-servidor de 3 capas (presentación, lógic
 <p align="center">
   <img width="700" alt="Recomendaciones IA" src="https://github.com/user-attachments/assets/618059d6-fd1a-4546-97b8-19c9a3b3d845">
 </p>
+
+**SEGURIDAD**
+Autenticación con JWT (tokens de 8 horas)
+Autorización RBAC (Admin/Empleado) con validación backend
+Contraseñas hasheadas con bcrypt (12 rondas)
+Manejo de secretos con variables de entorno
+**MANEJO DE FALLOS**
+ API de Claude falla → Sistema sigue operando sin recomendaciones (no bloquea negocio)
+ BD no disponible → Error genérico al usuario, logs detallados
+ Timeouts de red → Frontend reintentos automáticos
+ Logging exhaustivo con niveles (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+ **PRIVACIDAD & IA**
+Datos anonimizados enviados a Claude (sin correos, sin precios, sin identidad del usuario)
+Retención de datos: Logs rotan cada 7 días, se eliminan a los 3 meses
+Conformidad: GDPR + Ley LSCA colombiana
+Auditoría: Tabla de eventos registra quién hizo qué y cuándo
+**MATRIZ DE ALINEACIÓN**
+Conecta cada requisito funcional (RF-01 a RF-10) con el mecanismo de seguridad real implementado en la arquitectura.
