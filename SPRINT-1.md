@@ -224,7 +224,6 @@ Se configuró un pipeline en GitHub Actions (`.github/workflows/ci.yml`) que se 
 
 - **Frontend:** instala dependencias, corre `npm run lint` (oxlint) y `npm run build` (valida que el proyecto compile sin errores).
 
-Recomendación para el equipo: en la configuración del repositorio en GitHub (Settings → Branches → Branch protection rules), activar "Require status checks to pass before merging" sobre la rama `main`, para que un Pull Request no se pueda fusionar si el pipeline falla — esto bloquea automáticamente código que rompa las pruebas o el build, sin depender de que alguien lo revise manualmente.
 
 ## BACKLOG SPRINT 1 (AL DÍA)
 
