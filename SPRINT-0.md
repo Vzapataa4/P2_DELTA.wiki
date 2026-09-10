@@ -86,7 +86,7 @@ Nuestra solución es una plataforma web que centraliza inventario, ventas y cost
 **Craftybase** — software internacional de costeo e inventario para makers y pequeños productores, desde $99 USD/mes (plan anual). Diferenciador: Craftybase es genérico para "makers" (velas, joyería, alimentos, etc.), no está especializado en panaderías, no tiene enfoque de venta B2B a distribuidores, y su precio es alto para un negocio pequeño colombiano.
 
 
-## DISEÑO DE LA ARQUITECTURA
+**DISEÑO DE LA ARQUITECTURA**
 
 **Alcance**
 
@@ -131,7 +131,7 @@ Se optó por una arquitectura cliente-servidor de 3 capas (presentación, lógic
 </p>
 
 
-## MOCKUPS
+**MOCKUPS**
 
 [Mockup_LaAmassadera.html](https://github.com/user-attachments/files/30881496/Mockup_LaAmassadera.html)
 
@@ -171,7 +171,7 @@ Se optó por una arquitectura cliente-servidor de 3 capas (presentación, lógic
   <img width="700" alt="Recomendaciones IA" src="https://github.com/user-attachments/assets/618059d6-fd1a-4546-97b8-19c9a3b3d845">
 </p>
 
-## Introducción
+**Introducción**
 
 A nivel técnico, la arquitectura de La Amassadera Inteligente debe garantizar que el sistema sea seguro, confiable y respetuoso con la privacidad de los datos del cliente. Esta sección documenta los mecanismos de seguridad, gestión de roles, estrategias de tolerancia a fallos y consideraciones de privacidad asociadas al uso de la IA, alineándose explícitamente con los requisitos del producto y las mejores prácticas de seguridad.
 
@@ -179,7 +179,7 @@ A nivel técnico, la arquitectura de La Amassadera Inteligente debe garantizar q
 
 ## 1. SEGURIDAD
 
-### 1.1 Autenticación
+**1.1 Autenticación**
 
 **Mecanismo:** JWT (JSON Web Tokens) con tokens de corta duración.
 
@@ -197,7 +197,7 @@ A nivel técnico, la arquitectura de La Amassadera Inteligente debe garantizar q
 - sessionStorage se borra al cerrar pestaña del navegador (mejor que localStorage)
 - Contraseñas nunca viajan en texto plano ni se almacenan sin hash
 
-### 1.2 Autorización (Control de Acceso)
+**1.2 Autorización (Control de Acceso)**
 
 **Modelo:** Role-Based Access Control (RBAC) con dos roles iniciales:
 
@@ -225,11 +225,11 @@ A nivel técnico, la arquitectura de La Amassadera Inteligente debe garantizar q
 
 ## 2. MANEJO DE FALLOS
 
-### 2.1 Estrategia de Resiliencia
+**2.1 Estrategia de Resiliencia**
 
 **Escenarios de fallo anticipados:**
 
-#### 2.1.1 Fallo de la API de Claude (IA)
+**2.1.1 Fallo de la API de Claude (IA)**
 
 **Escenario:** El asistente de IA no responde o retorna error.
 
@@ -241,7 +241,7 @@ A nivel técnico, la arquitectura de La Amassadera Inteligente debe garantizar q
   2. Registra el error en logs
   3. Retorna respuesta HTTP 200 con `recomendaciones: null` y mensaje de error al usuario
 
-#### 2.1.2 Fallo de la Base de Datos
+**2.1.2 Fallo de la Base de Datos**
 
 **Escenario:** PostgreSQL/SQLite no responde o está corrupta.
 
@@ -251,7 +251,7 @@ A nivel técnico, la arquitectura de La Amassadera Inteligente debe garantizar q
 - Cliente muestra: "Error del servidor. Intenta de nuevo más tarde."
 - Los administradores pueden consultar logs para diagnóstico
 
-#### 2.1.3 Fallo de Red (Timeout en Cliente)
+**2.1.3 Fallo de Red (Timeout en Cliente)**
 
 **Escenario:** El cliente pierde conexión o el servidor tarda más de 30 segundos.
 
@@ -261,7 +261,7 @@ A nivel técnico, la arquitectura de La Amassadera Inteligente debe garantizar q
 - Se muestra error al usuario: "No se pudo conectar con el servidor..."
 - Usuario puede reintentar la operación
 
-### 2.2 Registro de Errores (Logging)
+**2.2 Registro de Errores (Logging)**
 
 **Estándar:** Todos los errores se registran en logs con:
 - Timestamp
@@ -276,7 +276,7 @@ A nivel técnico, la arquitectura de La Amassadera Inteligente debe garantizar q
 
 ## 3. PRIVACIDAD Y USO RESPONSABLE DE IA
 
-### 3.1 Minimización de Datos Enviados a Claude
+**3.1 Minimización de Datos Enviados a Claude**
 
 **Principio:** Solo se envía a Claude la información necesaria para generar recomendaciones; NO se envían datos sensibles de usuarios.
 
@@ -294,7 +294,7 @@ A nivel técnico, la arquitectura de La Amassadera Inteligente debe garantizar q
 
 **Proceso:** Los datos se anonimalizan en el backend antes de ser enviados al modelo de IA, garantizando que Claude solo ve información agregada y sin identificadores personales.
 
-### 3.2 Retención y Eliminación de Datos
+**3.2 Retención y Eliminación de Datos**
 
 **Política de retención:**
 - **Registros de ventas:** Se conservan indefinidamente (necesarios para auditoría financiera)
@@ -309,7 +309,7 @@ A nivel técnico, la arquitectura de La Amassadera Inteligente debe garantizar q
   3. Datos de inventario/recetas se conservan (propiedad del negocio)
   4. Cuenta se marca como INACTIVA, no se elimina completamente
 
-### 3.3 Conformidad con Regulaciones
+**3.3 Conformidad con Regulaciones**
 
 **GDPR (si aplica en Europa):**
 - Derecho al acceso: Usuario puede solicitar un export de sus datos
@@ -326,7 +326,7 @@ A nivel técnico, la arquitectura de La Amassadera Inteligente debe garantizar q
 
 ## 4. GESTIÓN DE SECRETOS Y CONFIGURACIÓN SENSIBLE
 
-### 4.1 Variables de Entorno
+**4.1 Variables de Entorno**
 
 **Variables críticas:**
 | Variable | Uso | Almacenamiento Seguro |
@@ -345,7 +345,7 @@ CORS_ORIGINS=http://localhost:5173
 ENV=development
 ```
 
-### 4.2 Auditoría de Acceso
+**4.2 Auditoría de Acceso**
 
 **Eventos auditados:**
 - Login exitoso / fallido
@@ -377,25 +377,24 @@ ENV=development
 
 ## 6. PLAN DE MEJORA PARA SPRINTS POSTERIORES
 
-### Sprint 2:
+**Sprint 2:**
 - [ ] Two-Factor Authentication (2FA) para ADMIN
 - [ ] Historial de cambios detallado (quién editó qué insumo, cuándo)
 - [ ] Encriptación de base de datos en reposo
 - [ ] Límite de intentos de login fallidos (3 intentos → bloqueo 15 min)
 
-### Sprint 3:
+**Sprint 3:**
 - [ ] Integración con WhatsApp Business (requiere validación de números)
 - [ ] Cumplimiento GDPR completo (export de datos, derecho al olvido)
 - [ ] Multi-tenant SaaS (aislamiento de datos por negocio)
 
-### Sprint 4:
+**Sprint 4:**
 - [ ] Certificado SSL/TLS automatizado (Let's Encrypt)
 - [ ] Backup automatizado cifrado
 - [ ] Penetration testing (auditoría externa de seguridad)
 
 ---
-
-## Conclusión
+**Conclusión**
 
 La arquitectura de La Amassadera Inteligente está diseñada para ser segura, resiliente y respetuosa con la privacidad desde el MVP. Cada decisión técnica (JWT, bcrypt, validación en backend, datos anonimizados para IA) está justificada por un requisito del producto o una mejor práctica de seguridad. Los mecanismos de manejo de fallos garantizan que el sistema siga operativo aunque componentes externos (Claude, BD) fallen temporalmente, minimizando la interrupción del negocio.
 
