@@ -284,3 +284,60 @@ Durante la reunión con el Product Owner del 5 de agosto de 2026 (ver **Ceremoni
 | Historias nuevas agregadas durante Sprint 1 | 3 |
 | **Total completadas en Sprint 1** | **14** |
 | Historias que quedan en el backlog para sprints futuros | 11 (ver página Backlog) |
+
+
+## Ceremonias del Equipo y Acuerdos con el Cliente — Sprint 1
+
+Registro de las ceremonias de Sprint 1 y los acuerdos tomados con el cliente (Mauricio Acosta Zapata), con evidencia verificable. Los campos marcados **COMPLETAR** deben llenarse con la información real antes de subir esta página a la Wiki.
+
+**1. Registro de ceremonias**
+
+| Tipo de ceremonia | Fecha | Participantes | Resumen / temas tratados | Evidencia |
+|---|---|---|---|---|
+| Reunión con el Product Owner — Sprint Planning y feedback | 5 de agosto de 2026 | Jerónimo Ramírez (desarrollador frontend), Valentina Zapata (desarrolladora backend), Mauricio Acosta Zapata (Product Owner) | Se presentó a Mauricio la solución planteada (La Amassadera Inteligente). Se acordaron los compromisos de desarrollo para el Sprint 1 y los compromisos de Mauricio como Product Owner. Al mostrarle el panel principal del prototipo, surgieron 3 nuevos requerimientos (alertas de inventario por color, vista diaria de ventas y gastos, análisis por distribuidor). | Acta de Compromiso con el Product Owner firmada, adjunta en el repositorio (`Acta de Compromiso con el Product Owner.pdf`). |
+| Sprint Review — Sprint 1 | 10 de septiembre de 2026 | Valentina Zapata, Jerónimo Ramírez, Mauricio Acosta Zapata | Se le mostró a Mauricio en vivo el MVP funcionando: las 11 historias de usuario de Sprint 1 más las 3 mejoras del Acta de Compromiso (alertas de inventario por color, panel diario/semanal/mensual, análisis por distribuidor), y las funciones de importar factura por foto e importar receta por Excel. Se discutieron los pendientes del sprint. Como resultado de la review, Mauricio pidió que se busque implementar una IA que lea las facturas automáticamente y, si no es posible directamente, una alternativa donde una IA convierta la factura a texto y ese texto se le pase a la plataforma para el registro automático (ver acuerdo en la sección 4). | Video de la Sprint Review (≤15 min), subido al repositorio (`Sprint_Review_Sprint1.mp4` o enlace equivalente). |
+| Daily / seguimiento interno del equipo | **COMPLETAR** | Valentina Zapata, Jerónimo Ramírez | **COMPLETAR**: breve resumen de avances y bloqueos discutidos durante el sprint. | **COMPLETAR**: captura de chat o registro de la reunión. |
+| Retrospectiva Sprint 1 | **COMPLETAR** | Valentina Zapata, Jerónimo Ramírez | **COMPLETAR**: qué funcionó bien, qué mejorar para el Sprint 2. | **COMPLETAR** |
+
+**2. Compromisos adquiridos (Acta del 5 de agosto de 2026)**
+
+**Por parte del equipo de desarrollo (Sprint 1):**
+
+| Compromiso | Estado |
+|---|---|
+| Tener lista la estructura base del proyecto | ✅ Cumplido |
+| Tener implementada la funcionalidad de Iniciar sesión (HU-01) | ✅ Cumplido |
+| Ajustar la visualización de ventas y gastos para que se presenten de forma diaria en lugar de mensual | ✅ Cumplido |
+
+**Por parte de Mauricio (Product Owner):**
+
+| Compromiso | Estado |
+|---|---|
+| Enviar por correo electrónico el listado completo de insumos disponibles | **COMPLETAR**: confirmar si ya se recibió y se cargó en la plataforma |
+| Enviar por correo electrónico el listado de distribuidores | **COMPLETAR**: confirmar si ya se recibió y se cargó en la plataforma |
+
+**3. Nuevos requerimientos identificados en la reunión**
+
+Durante la reunión, al mostrarle a Mauricio el panel principal, surgieron 3 solicitudes nuevas que en principio quedaban para priorizar en sprints futuros — pero se decidió adelantarlas y ya quedaron **implementadas en esta misma entrega de Sprint 1**:
+
+| Requerimiento solicitado por Mauricio | Estado | Dónde se implementó |
+|---|---|---|
+| Alertas de inventario por nivel (Ok - verde, Medio - naranjado, Bajo - rojo) | ✅ Implementado | Pantalla de Inventario; `Insumo.nivel` en el backend |
+| Vista diaria de ventas y gastos (en vez de mensual) | ✅ Implementado | Panel principal, con selector Diario/Semanal/Mensual |
+| Análisis personalizado por distribuidor (producto que más vende y ganancia generada) | ✅ Implementado | Panel principal, sección "Análisis por distribuidor" |
+
+Ver `Wiki_Casos_de_Prueba.md`, sección "Mejoras del Acta de Compromiso", para la evidencia de las pruebas automatizadas de estas 3 mejoras.
+
+**4. Acuerdo de la Sprint Review (10 de septiembre de 2026)**
+
+Durante la Sprint Review, el único acuerdo nuevo con Mauricio fue:
+
+> Buscar la implementación de una IA que lea automáticamente las facturas/pedidos de los distribuidores. Si no es posible leerlas directamente, buscar una alternativa donde una IA convierta la factura a texto y ese texto se le pase a la plataforma para que el registro de la venta se haga de forma automática.
+
+**Estado: ya implementado desde la primera versión del MVP**, incluso con un enfoque más directo que el planteado: en vez de convertir la foto a texto y luego pasarle el texto a otra IA, la plataforma le envía la imagen de la factura directamente al modelo de Claude (Anthropic), que la interpreta y devuelve el distribuidor y los productos en un formato que el sistema entiende sin pasos intermedios. Esto vive en `backend/app/importaciones.py`, función `extraer_factura_desde_imagen`, y se usa desde `POST /api/ventas/importar-factura`.
+
+Esta función queda inactiva (modo manual, sin inventar datos) mientras no se configure una `ANTHROPIC_API_KEY` real en `backend/.env`. Para activarla de verdad: obtener una API key en [console.anthropic.com](https://console.anthropic.com), agregarla en esa variable de entorno, y reiniciar el backend. No requiere ningún cambio de código adicional.
+
+| Compromiso (Sprint Review) | Estado |
+|---|---|
+| Implementar IA para lectura automática de facturas (o alternativa vía texto) | ✅ Implementado en código; pendiente solo activar la API key en el ambiente para que funcione en modo "IA" en vez de modo manual |
