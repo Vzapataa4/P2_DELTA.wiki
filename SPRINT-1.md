@@ -286,11 +286,11 @@ Durante la reunión con el Product Owner del 5 de agosto de 2026 (ver **Ceremoni
 | Historias que quedan en el backlog para sprints futuros | 11 (ver página Backlog) |
 
 
-## Ceremonias del Equipo y Acuerdos con el Cliente — Sprint 1
+## CEREMONIAS DEL EQUIPO Y ACUERDOS CON EL CLIENTE — SPRINT 1
 
 Registro de las ceremonias de Sprint 1 y los acuerdos tomados con el cliente (Mauricio Acosta Zapata).
 
-## 1. Registro de ceremonias
+**1. Registro de ceremonias**
 
 | Tipo de ceremonia | Fecha | Participantes | Resumen / temas tratados | Evidencia |
 |---|---|---|---|---|
