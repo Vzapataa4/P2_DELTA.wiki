@@ -288,7 +288,7 @@ Durante la reunión con el Product Owner del 5 de agosto de 2026 (ver **Ceremoni
 
 ## Ceremonias del Equipo y Acuerdos con el Cliente — Sprint 1
 
-Registro de las ceremonias de Sprint 1 y los acuerdos tomados con el cliente (Mauricio Acosta Zapata), con evidencia verificable. Los campos marcados **COMPLETAR** deben llenarse con la información real antes de subir esta página a la Wiki.
+Registro de las ceremonias de Sprint 1 y los acuerdos tomados con el cliente (Mauricio Acosta Zapata).
 
 **1. Registro de ceremonias**
 
