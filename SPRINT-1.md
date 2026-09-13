@@ -84,7 +84,7 @@ Esta tabla es la misma narrativa que sustenta el Sprint 1: cada beneficio que se
 
 **Conexión HU → Criterio de Aceptación (CA) → Caso de Prueba**
 
-Con mínimo un caso de "happy path" y un caso de flujo alterno por historia. Todos los casos automatizados están en `backend/tests/test_api.py` y se ejecutaron con `pytest` (18/18 pasando — ver captura/log de ejecución adjunto en el repositorio).
+Con mínimo un caso de "happy path" y un caso de flujo alterno por historia. Todos los casos automatizados están en `backend/tests/test_api.py` y se ejecutaron con `pytest` (25/25 pasando — ver captura/log de ejecución adjunto en el repositorio).
 
 **HU-01 — Iniciar sesión**
 
@@ -220,7 +220,7 @@ Se adoptó **GitHub Flow**: una rama `main` siempre desplegable, y una rama cort
 
 Se configuró un pipeline en GitHub Actions (`.github/workflows/ci.yml`) que se ejecuta en cada push y cada Pull Request hacia `main`:
 
-- **Backend:** instala dependencias, corre `ruff check .` (análisis estático) y `pytest tests/ -v` (18 casos de prueba, ver página de Casos de Prueba).
+- **Backend:** instala dependencias, corre `ruff check .` (análisis estático) y `pytest tests/ -v` (25 casos de prueba, ver página de Casos de Prueba).
 
 - **Frontend:** instala dependencias, corre `npm run lint` (oxlint) y `npm run build` (valida que el proyecto compile sin errores).
 
@@ -334,3 +334,27 @@ Durante la Sprint Review, el único acuerdo nuevo con Mauricio fue:
 | Compromiso (Sprint Review) | Estado |
 |---|---|
 | Implementar IA para lectura automática de facturas (o alternativa vía texto) |En proceso|
+
+## Mejoras del Acta de Compromiso (5 de agosto de 2026)
+
+Casos de prueba adicionales para las mejoras pedidas por Mauricio en la reunión de Sprint Planning: alertas de inventario en 3 niveles, panel diario, análisis por distribuidor, importar factura por foto e importar receta desde Excel.
+
+**CA (alertas 3 niveles):** Dado un insumo, cuando su cantidad disponible es menor al nivel mínimo debe clasificarse "bajo" (rojo); cuando está entre el mínimo y 1.5 veces el mínimo debe ser "medio" (naranjado); cuando supera ese umbral debe ser "ok" (verde).
+
+**CA (panel diario y análisis por distribuidor):** Dado un conjunto de ventas registradas, cuando se consulta el panel principal, las ventas deben venir agrupadas por día (no por mes) y debe incluirse, por cada distribuidor, el producto que más le vende y la ganancia total generada con él.
+
+**CA (importar factura):** Dado que no hay una API de IA configurada, cuando se sube una foto de factura, el sistema no debe inventar productos: debe devolver la lista vacía y pedir llenado manual.
+
+**CA (importar receta desde Excel):** Dado un Excel con columnas de insumo y cantidad, cuando se sube el archivo, el sistema debe devolver cada línea marcando si el insumo ya existe o no en el inventario, sin guardar nada todavía.
+
+**CA (precio de venta y ganancia real):** Dado que una receta no tiene precio de venta definido, la ganancia debe ser $0 (el sistema no inventa un margen); cuando el dueño define un precio de venta, la venta debe cobrarse a ese precio (no al costo) y el panel debe reflejar una ganancia real, distinta de cero, por distribuidor.
+
+| CP | Tipo | Caso de prueba (automatizado) | Resultado |
+|---|---|---|---|
+| CP-M.1 | Happy path | `test_hu05_alertas_tres_niveles_happy_path` | Pasó |
+| CP-M.2 | Happy path | `test_hu16_dashboard_vista_diaria_y_por_distribuidor_happy_path` | Pasó |
+| CP-M.3 | Happy path | `test_ventas_lote_registra_varias_lineas_happy_path` (varios productos de una misma factura) | Pasó |
+| CP-M.4 | Alterno | `test_importar_factura_sin_api_key_pide_llenado_manual_alterno` (no inventa datos) | Pasó |
+| CP-M.5 | Happy path | `test_importar_excel_receta_happy_path` | Pasó |
+| CP-M.6 | Alterno | `test_receta_sin_precio_venta_ganancia_cero_happy_path` (sin precio, ganancia $0) | Pasó |
+| CP-M.7 | Happy path | `test_receta_con_precio_venta_y_venta_genera_ganancia_real_happy_path` | Pasó |
