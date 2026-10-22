@@ -4,7 +4,7 @@ Este documento sintetiza los resultados obtenidos en las sesiones de pruebas de 
 
 ---
 
-## 1. Resumen de Pruebas Realizadas
+1. Resumen de Pruebas Realizadas
 
 | Fecha / Hora | Módulo / Requisito | Rol | Resultado | Tiempo (s) | Satisfacción (1-5) | Entorno de Prueba |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
@@ -15,30 +15,30 @@ Este documento sintetiza los resultados obtenidos en las sesiones de pruebas de 
 
 ---
 
-## 2. Análisis Detallado por Requisito Funcional
+ **2. Análisis Detallado por Requisito Funcional**
 
-### 2.1. Registro de Insumos Nuevos
+ 2.1. Registro de Insumos Nuevos
 * **Resultado:** Exitosa con ayuda.
 * **Observaciones:** 
   * El usuario no ubicó de entrada la sección de insumos en la navegación.
   * Una vez indicado que el menú contenía el acceso, realizó el proceso con alta agilidad (12 segundos).
 * **Feedback del usuario:** La funcionalidad se percibe simple y bien estructurada, pero sugieren **aumentar el tamaño de la fuente** para facilitar la lectura.
 
-### 2.2. Registrar Venta
+ 2.2. Registrar Venta
 * **Resultado:** Exitosa sin ayuda.
 * **Observaciones:**
   * El usuario completó la tarea de forma intuitiva y rápida (41 segundos).
   * Se realizó una prueba límite (*edge case*) intentando cargar una factura externa (tiendas D1). El sistema no procesó este comprobante, lo cual es esperado dado que la herramienta está diseñada específicamente para facturas internas generadas hacia el cliente.
 * **Feedback del usuario:** Interfaz transparente y fácil de entender.
 
-### 2.3. Añadir Nueva Receta
+ 2.3. Añadir Nueva Receta
 * **Resultado:** Exitosa sin ayuda.
 * **Observaciones:**
   * El usuario con rol Administrador comprendió sin dificultades el flujo para completar el formulario extenso en 70 segundos.
   * La navegación paso a paso facilitó el registro de la información.
 * **Feedback del usuario:** Estructura clara e instrucciones comprensibles. No se solicitaron cambios inmediatos.
 
-### 2.4. Evidenciar Recomendaciones de la IA
+ 2.4. Evidenciar Recomendaciones de la IA
 * **Resultado:** Exitosa sin ayuda.
 * **Observaciones:**
   * Acceso casi inmediato a través del menú (10 segundos).
@@ -46,7 +46,7 @@ Este documento sintetiza los resultados obtenidos en las sesiones de pruebas de 
 
 ---
 
-## 3. Principales Fortalezas Identificadas
+ 3. Principales Fortalezas Identificadas
 
 1. **Alta Usabilidad General:** 3 de las 4 pruebas se realizaron de forma 100% autónoma.
 2. **Excelente Valoración de Usuario:** Todos los participantes otorgaron la puntuación máxima ($5/5$) en nivel de satisfacción.
@@ -54,7 +54,7 @@ Este documento sintetiza los resultados obtenidos en las sesiones de pruebas de 
 
 ---
 
-## 4. Plan de Acción y Sugerencias de Mejora
+**4. Plan de Acción y Sugerencias de Mejora**
 
 | Prioridad | Módulo / Componente | Acción Sugerida |
 | :---: | :--- | :--- |
@@ -65,6 +65,6 @@ Este documento sintetiza los resultados obtenidos en las sesiones de pruebas de 
 
 ---
 
-## 5. Conclusión
+**5. Conclusión**
 
 Las pruebas realizadas demuestran que **La Amassadera 2.0** cumple satisfactoriamente con los estándares de usabilidad requeridos. Los flujos de trabajo principales para los roles de **Cliente** y **Administrador** son intuitivos y eficientes. Los ajustes identificados corresponden a detalles menores de accesibilidad y experiencia de usuario (UX), los cuales pueden abordarse en las siguientes iteraciones del desarrollo.
