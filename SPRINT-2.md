@@ -1,5 +1,5 @@
 
-# Backlog Sprint 2 (al día)
+## Backlog Sprint 2 (al día)
 
 **Sprint goal:** completar la gestión de usuarios e inventario (cuentas de empleado, actualizar cantidades, vista de solo consulta para producción) y dar al dueño información para decidir: historial de ventas, rentabilidad, ranking de productos y recetas sugeridas para producir.
 
