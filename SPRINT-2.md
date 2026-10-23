@@ -95,7 +95,47 @@ Total coverage: 90.68%
 
 39 de 39 pruebas pasaron (25 de Sprint 1 + 14 de Sprint 2) y no se encontraron errores ni comportamientos inesperados en esta ronda, por lo que no hay bugs reportados para el Sprint 2. Si una prueba falla en el futuro, se crea un issue en GitHub Projects referenciando el CP que lo detectó (trazabilidad HU → CA → CP → bug).
 
+## Pruebas Automáticas de Software — Sprint 2
 
+**Estrategia**
+
+Las pruebas automáticas están en `backend/tests/` y se ejecutan con `pytest`. Complementan (no reemplazan) las pruebas manuales: automatizamos las reglas de negocio y de seguridad para que se repitan en cada cambio, y dejamos a las pruebas manuales lo humano, como la usabilidad (ver Protocolo de Pruebas de Usabilidad). Cada prueba lleva el código de su historia de usuario (`test_hu06_...`), lo que mantiene la trazabilidad HU → Criterio de Aceptación → Caso de Prueba → Prueba automática (ver página Casos de Prueba).
+
+Regla del equipo: **toda funcionalidad entregada tiene como mínimo dos pruebas automáticas, una de happy path y otra de flujo alterno.** Cada prueba crea sus propios datos con nombres únicos, para que no dependa del orden de ejecución.
+
+| Funcionalidad | Tipo de prueba | Justificación |
+|---|---|---|
+| Autenticación y creación de cuentas (HU-01, HU-02) | Integración sobre la API (cliente HTTP de pruebas, base de datos SQLite temporal) | El valor está en el flujo completo: crear la cuenta, iniciar sesión y recibir el rol correcto. Una prueba unitaria del hash no detectaría un fallo entre ruta, base de datos y token. |
+| Roles y permisos (todas las rutas de administrador) | Escenarios (el mismo endpoint con token de administrador, de empleado y sin token) | La regla de seguridad es "el backend valida el rol, no la interfaz"; solo un escenario por rol lo demuestra (códigos 200/403/401). |
+| Inventario y alertas de 3 niveles (HU-03 a HU-06, HU-23) | Integración + valores límite | Los umbrales (menor que el mínimo, entre 1x y 1.5x, desde 1.5x) fallan justo en los bordes, por eso se prueba cada nivel con datos creados al momento. |
+| Registro de venta y descuento de insumos (HU-09, HU-10) | Escenarios con verificación de efecto secundario | La regla crítica es que la venta y el descuento son atómicos: si falta insumo no se registra nada ni se toca el inventario. Se verifica el inventario después de la operación. |
+| Costeo y rentabilidad de recetas (HU-13, HU-14, HU-15) | Integración con cálculo esperado a mano | El costo es una suma de cantidad por costo unitario; se compara contra un resultado calculado manualmente (ej. costo 100, precio 150, margen 33.3%). |
+| Historial de ventas con filtros (HU-11) | Integración con casos de borde | Los filtros por fecha tienen bordes (rango invertido, rango vacío) que producen errores si no se prueban expresamente. |
+| Ranking de productos (HU-17) | Integración | Se valida el orden y el límite sobre ventas creadas por la propia prueba. |
+| Recomendaciones y recetas sugeridas (HU-19, HU-20, HU-21) | Escenarios con regla de respaldo | La IA externa no es determinista; probamos la regla local que se activa sin API key, que sí es verificable, y el contrato de la respuesta. |
+| Importar receta desde Excel | Integración con archivo generado en memoria (golden de entrada) | El archivo se arma dentro de la prueba, así la entrada es conocida y la salida (insumos existentes y nuevos) es comparable. |
+| Importar factura por foto | Escenario de degradación | Sin API key el sistema no debe inventar productos; se prueba que devuelve lista vacía y pide llenado manual. |
+| Panel principal (HU-16, HU-24, HU-25) | Integración | Las agregaciones por día, semana, mes y distribuidor se verifican contra ventas conocidas. |
+| Flujo completo en navegador (login, venta, inventario) | E2E — **planeado para el Sprint 3** | Es la única forma de validar frontend y backend juntos; se deja para el Sprint 3 junto con las pruebas de usabilidad, porque en Sprint 2 el foco fue cubrir las reglas de negocio. |
+
+**Estado actual**
+
+- **39 pruebas automáticas, todas pasando**: 25 de Sprint 1 y 14 nuevas de Sprint 2 (2 por cada una de las 7 historias).
+- **Cobertura de código: 91%** (`pytest --cov=app`). Las líneas sin cubrir son sobre todo la llamada real a la API de IA (no se prueba contra el servicio externo en CI).
+- Análisis estático: `ruff` sin errores en el backend y `oxlint` con **0 advertencias** en el frontend.
+
+**Extras implementados**
+
+1. **Se corrigió lo detectado en Sprint 1 por el análisis estático:** `oxlint` marcaba una advertencia (`only-export-components`) en `AuthContext.jsx`; se separó el contexto y el hook `useAuth` en archivos propios y quedó en 0 advertencias.
+2. **Pruebas en cada Pull Request y merge bloqueado si fallan:** el pipeline de GitHub Actions (`.github/workflows/ci.yml`) corre `ruff` y `pytest` en cada push y Pull Request hacia `main`. Además, se activó una regla de rama en GitHub (Settings → Rules → Rulesets → `proteger-main`) que exige Pull Request y que los checks `backend` y `frontend` pasen antes de hacer merge; también bloquea force push y borrado de `main`.
+3. **Control de coverage:** el pipeline ejecuta `pytest --cov=app --cov-fail-under=85`; si la cobertura baja de 85% el pipeline falla. La configuración está en `backend/pyproject.toml`.
+
+**Cómo ejecutarlas**
+
+```bash
+cd backend
+python3 -m pytest tests/ -v --cov=app --cov-report=term-missing
+```
 
 
 
