@@ -283,3 +283,121 @@ Este documento sintetiza los resultados obtenidos en las sesiones de pruebas de 
 **5. Conclusión**
 
 Las pruebas realizadas demuestran que **La Amassadera 2.0** cumple satisfactoriamente con los estándares de usabilidad requeridos. Los flujos de trabajo principales para los roles de **Cliente** y **Administrador** son intuitivos y eficientes. Los ajustes identificados corresponden a detalles menores de accesibilidad y experiencia de usuario (UX), los cuales pueden abordarse en las siguientes iteraciones del desarrollo.
+
+## Caso de Negocio — Segunda versión 
+
+Se agregan las secciones **4. Finanzas** y **5. Riesgos** del Esquema del Caso de Negocio. Las secciones 1 a 3 (Sprint 1) permanecen sin cambios. **Todos los valores son estimaciones del equipo en pesos colombianos (COP)** basadas en supuestos explícitos; deben validarse con Mauricio antes de usarse para decisiones reales.
+
+**Sección 4. Finanzas**
+
+**Presupuesto Pre-Operación**
+
+Costo de desarrollar el producto y dejarlo listo para operar en La Amassadera (Sprint 0 a Sprint 3, aproximadamente 3 meses).
+
+| Rubro | Unidad | Costo unitario | Cantidad | Subtotal |
+|---|---|---|---|---|
+| Personal (2 desarrolladores, 3 meses) | mes-persona | $3.000.000 | 6 | $18.000.000 |
+| Equipos (2 portátiles, valor de referencia) | unidad | $3.500.000 | 2 | $7.000.000 |
+| Licencias y activos digitales: dominio | año | $60.000 | 1 | $60.000 |
+| Licencias y activos digitales: hosting y base de datos (pruebas) | mes | $80.000 | 3 | $240.000 |
+| Licencias y activos digitales: créditos de API de IA | mes | $60.000 | 3 | $180.000 |
+| Transporte (visitas a la panadería, 2 personas) | viaje | $15.000 | 12 | $180.000 |
+| Registro de propiedad intelectual (derechos de autor del software, a confirmar) | trámite | $150.000 | 1 | $150.000 |
+| Publicidad (material de demostración para distribuidores) | global | $300.000 | 1 | $300.000 |
+| **TOTAL** | | | | **$26.110.000** |
+
+**Supuestos:** el valor del personal es una referencia de costo de oportunidad (el equipo es estudiantil y no cobra); los portátiles ya existen pero se incluyen a valor de referencia; el costo del registro de propiedad intelectual es un estimado pendiente de confirmar; no se presupuesta publicidad masiva porque el producto tiene un único cliente (canal cerrado), solo material de demostración.
+
+**Presupuesto de la Operación**
+
+**Costos fijos** (independientes del número de productos o distribuidores, valor aproximado mensual):
+
+| Rubro | Valor mensual |
+|---|---|
+| Hosting y base de datos | $120.000 |
+| Dominio (60.000/año) | $5.000 |
+| Soporte y mantenimiento (4 h/mes × 40.000) | $160.000 |
+| Respaldos automáticos de la base de datos | $30.000 |
+| **Total costos fijos mensuales** | **$315.000** |
+
+**Costos variables** (dependen de la cantidad de facturas o distribuidores):
+
+| Rubro | Valor por unidad o cliente |
+|---|---|
+| Consumo de IA por factura leída (estimado) | $200 |
+| Almacenamiento y tráfico por distribuidor activo/mes (estimado) | $3.000 |
+
+**Ejemplo de operación mensual:** con 10 distribuidores activos y 200 facturas leídas por IA al mes, el costo variable es 10 × $3.000 + 200 × $200 = $70.000, para un costo operativo total de $385.000 al mes.
+
+**Sección 5. Riesgos**
+
+**Inventario de Riesgos**
+
+| Código | Riesgo | Descripción |
+|---|---|---|
+| R1 | Caída del servidor o hosting | El servicio queda inaccesible varias horas por falla del proveedor de hosting. |
+| R2 | Pérdida de datos | Se pierde o corrompe la base de datos (inventario, recetas, ventas) sin respaldo reciente. |
+| R3 | Indisponibilidad o costo de la API de IA | La API de IA falla, cambia de precio o excede la cuota. |
+| R4 | Lectura errónea de factura por IA | La IA interpreta mal una foto de factura y se registra una venta incorrecta. |
+| R5 | Cambios de alcance del Product Owner | El cliente pide funcionalidades nuevas a mitad de sprint (ya ocurrió con el Acta del 5 de agosto). |
+| R6 | Baja adopción del personal | El personal de producción vuelve a Excel por resistencia al cambio o falta de capacitación. |
+| R7 | Indisponibilidad de un integrante | Un integrante del equipo de dos se enferma o no puede dedicar tiempo. |
+| R8 | Acceso no autorizado | Alguien sin permiso accede a información financiera o modifica inventario. |
+| R9 | Diferencias entre entornos de desarrollo | El sistema funciona en un equipo y falla en otro por versiones distintas de Python o librerías (ya ocurrió con la librería de contraseñas en Python 3.14). |
+| R10 | Datos incompletos del cliente | Mauricio entrega listas de insumos o distribuidores incompletas o desactualizadas. |
+
+**Matriz de Probabilidad e Impacto**
+
+| Riesgo | Probabilidad | Impacto | Nivel |
+|---|---|---|---|
+| R1 | Posible | Crítico | Riesgo Moderado |
+| R2 | Poco Probable | Catastrófico | Riesgo Alto |
+| R3 | Muy Probable | Marginal | Riesgo Bajo |
+| R4 | Posible | Moderado | Riesgo Moderado |
+| R5 | Muy Probable | Moderado | Riesgo Moderado |
+| R6 | Posible | Crítico | Riesgo Moderado |
+| R7 | Posible | Crítico | Riesgo Moderado |
+| R8 | Raro | Catastrófico | Riesgo Alto |
+| R9 | Muy Probable | Marginal | Riesgo Bajo |
+| R10 | Posible | Moderado | Riesgo Moderado |
+
+Ubicación en la matriz del curso:
+
+| Probabilidad \ Impacto | Despreciable | Marginal | Moderado | Crítico | Catastrófico |
+|---|---|---|---|---|---|
+| Seguro | | | | | |
+| Muy Probable | | R3, R9 | R5 | | |
+| Posible | | | R4, R10 | R1, R6, R7 | |
+| Poco Probable | | | | | R2 |
+| Raro | | | | | R8 |
+
+**Matriz RACI**
+
+Roles: **PO** = Mauricio Acosta (Product Owner), **SM** = Jerónimo Ramírez (Scrum Master), **TL** = Valentina Zapata (Tech Lead / Backend & IA), **Dev** = equipo de desarrollo, **Prof** = profesores (stakeholder).
+
+| Actividad de gestión de riesgos | PO | SM | TL | Dev | Prof |
+|---|---|---|---|---|---|
+| 1. Identificar riesgos | C | A | R | R | I |
+| 2. Evaluar probabilidad e impacto | C | A | R | C | I |
+| 3. Definir estrategias de mitigación | C | A | R | C | I |
+| 4. Ejecutar mitigaciones técnicas (respaldos, pruebas, seguridad) | I | C | A | R | I |
+| 5. Monitorear riesgos en Daily y Review | C | A | R | R | I |
+| 6. Aprobar cambios de alcance (R5) | A | R | C | I | I |
+| 7. Aportar datos y asistir a capacitaciones (R6, R10) | A | C | I | I | I |
+
+**Estrategias de Mitigación**
+
+| Riesgo | Estrategia | Responsable | Tipo |
+|---|---|---|---|
+| R1 | Elegir hosting con disponibilidad documentada y mantener el sistema simple de reiniciar; mientras no haya servicio, Mauricio puede seguir con su Excel actual. | TL | Mitigar |
+| R2 | Respaldo automático diario de la base de datos y prueba de restauración cada sprint. | TL | Mitigar |
+| R3 | Ya implementado: si la IA falla, el sistema usa reglas locales o pide llenado manual y nunca se cae. Además, límite de uso mensual en la cuenta de la API. | TL | Contener |
+| R4 | Ya implementado: la IA nunca registra por sí sola; siempre muestra lo leído para que el usuario confirme. Se mide la tasa de errores en las pruebas de usabilidad del Sprint 3. | TL | Mitigar |
+| R5 | Backlog priorizado con el PO en cada Review; todo cambio pasa por el Backlog y se registra en el Acta. | SM + PO | Contener |
+| R6 | Capacitación corta y pruebas de usabilidad con el personal real; interfaz limitada a lo que cada rol necesita. | SM | Mitigar |
+| R7 | Conocimiento compartido: ambos integrantes revisan los Pull Requests del otro; documentación en la Wiki; pruebas automáticas que protegen cambios hechos por cualquiera. | SM | Contener |
+| R8 | Ya implementado: contraseñas con hash, tokens con expiración y validación de rol en el backend; no se permite crear administradores desde la API. | TL | Prevenir |
+| R9 | Fijar versiones de dependencias, ejecutar CI en cada cambio y documentar los pasos de instalación; se eliminó la dependencia frágil de contraseñas. | TL | Prevenir |
+| R10 | Plantilla de carga (Excel) y verificación conjunta de las listas con Mauricio antes de cada Review. | SM + PO | Mitigar |
+
+Las estrategias de los riesgos Altos (R2, R8) y de los Moderados de mayor impacto (R1, R6, R7) se priorizan en el Sprint 3.
