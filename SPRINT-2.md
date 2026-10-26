@@ -416,10 +416,10 @@ Registro de las ceremonias del Sprint 2 y los acuerdos con el cliente (Mauricio 
 
 **1. Registro de ceremonias**
 
-| Tipo de ceremonia | Fecha | Participantes | Resumen / temas tratados | Evidencia |
-|---|---|---|---|---|
-| Sprint Review (asíncrona) | COMPLETAR | Valentina Zapata, Jerónimo Ramírez, Mauricio Acosta Zapata | Mauricio no pudo asistir a una reunión sincrónica por viaje. Se le presentó el sprint goal, los avances (7 historias de usuario) y las deudas mediante un video y la plataforma; Mauricio dio su visto bueno por COMPLETAR (canal). | Video de la review: COMPLETAR (enlace). Captura de la respuesta de Mauricio: COMPLETAR. |
-| Retrospectiva / seguimiento interno | COMPLETAR | Valentina Zapata, Jerónimo Ramírez | COMPLETAR: qué funcionó, qué mejorar para el Sprint 3. | COMPLETAR: captura o foto. |
+| Tipo de ceremonia | Fecha | Participantes | Resumen / temas tratados |
+|---|---|---|---|
+| Seguimiento interno y retrospectiva | Desde el 19 de octubre de 2026 | Valentina Zapata, Jerónimo Ramírez | Seguimiento continuo del equipo durante la semana de cierre del sprint: avances, pruebas de usabilidad del 21 de octubre y ajustes finales. En la retrospectiva se concluyó que todo salió bien: se completaron las 7 historias, las pruebas automáticas y el CI. Lo único por mejorar es lo ya acordado para el Sprint 3: la ejecución formal de las pruebas de usabilidad y la activación de la API key de Claude. |
+| Sprint Review (asíncrona) | 23 de octubre de 2026 | Valentina Zapata, Jerónimo Ramírez, Mauricio Acosta Zapata | Mauricio no pudo asistir a una reunión sincrónica por viaje. Se le presentó el sprint goal, los avances (7 historias de usuario) y las deudas, y dio su visto bueno por WhatsApp. |
 
 **2. Resultado de la Review con el cliente**
 
