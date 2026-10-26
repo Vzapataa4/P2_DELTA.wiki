@@ -409,3 +409,31 @@ Roles: **PO** = Mauricio Acosta (Product Owner), **SM** = Jerónimo Ramírez (Sc
 | R10 | Plantilla de carga (Excel) y verificación conjunta de las listas con Mauricio antes de cada Review. | SM + PO | Mitigar |
 
 Las estrategias de los riesgos Altos (R2, R8) y de los Moderados de mayor impacto (R1, R6, R7) se priorizan en el Sprint 3.
+
+## Ceremonias del Equipo y Acuerdos con el Cliente — Sprint 2
+
+Registro de las ceremonias del Sprint 2 y los acuerdos con el cliente (Mauricio Acosta Zapata, Product Owner).
+
+**1. Registro de ceremonias**
+
+| Tipo de ceremonia | Fecha | Participantes | Resumen / temas tratados | Evidencia |
+|---|---|---|---|---|
+| Sprint Review (asíncrona) | COMPLETAR | Valentina Zapata, Jerónimo Ramírez, Mauricio Acosta Zapata | Mauricio no pudo asistir a una reunión sincrónica por viaje. Se le presentó el sprint goal, los avances (7 historias de usuario) y las deudas mediante un video y la plataforma; Mauricio dio su visto bueno por COMPLETAR (canal). | Video de la review: COMPLETAR (enlace). Captura de la respuesta de Mauricio: COMPLETAR. |
+| Retrospectiva / seguimiento interno | COMPLETAR | Valentina Zapata, Jerónimo Ramírez | COMPLETAR: qué funcionó, qué mejorar para el Sprint 3. | COMPLETAR: captura o foto. |
+
+**2. Resultado de la Review con el cliente**
+
+Mauricio revisó los avances del Sprint 2 y manifestó que todo está bien. La única observación fue **revisar la configuración de la API key de Claude** (lectura automática de facturas con IA).
+
+| Acuerdo | Responsable | Estado |
+|---|---|---|
+| Revisar y activar la API key de Claude para la lectura de facturas con IA | Valentina Zapata | Pendiente (Sprint 3) |
+| Validar los presupuestos del Caso de Negocio (v2) | Mauricio Acosta / equipo | Pendiente |
+
+**3. Sprint goal, avances y deudas presentados**
+
+**Sprint goal:** completar la gestión de usuarios e inventario y dar al dueño información para decidir (historial de ventas, rentabilidad, ranking y recetas sugeridas).
+
+**Avances:** HU-02, HU-06, HU-08, HU-11, HU-15, HU-17 y HU-21 completadas; 39 pruebas automáticas (91% de cobertura); Caso de Negocio v2; protocolo de usabilidad.
+
+**Deudas / Sprint 3:** HU-07, HU-12, HU-18 y HU-22; ejecución formal de las pruebas de usabilidad; activación de la API key de IA.
