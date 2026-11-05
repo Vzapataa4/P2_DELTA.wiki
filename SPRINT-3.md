@@ -134,3 +134,87 @@ Ver la página **[Manual de Usuario](Manual-de-Usuario)**. También está en PDF
 Ver la página **[Despliegue](Despliegue)**: arquitectura, variables de entorno, paso a paso en Render y Vercel, verificación, rollback y limitaciones del plan gratuito.
 
 **Link de la aplicación:** PENDIENTE: pegar el link de Vercel
+
+## Caso de Negocio — Versión final
+
+Las secciones 1 a 3 (Sprint 1) y 4 a 5 (Sprint 2) se mantienen. En esta versión se agrega la **Sección 6. Viabilidad del Proyecto** y la **Conclusión**.
+
+> Todos los valores en pesos colombianos (COP) son estimaciones del equipo con supuestos explícitos. Los presupuestos del Caso de Negocio v2 siguen pendientes de validar con Mauricio (acuerdo de la Review del Sprint 2), así que los beneficios de abajo también deben confirmarse con él.
+
+### Sección 6. Viabilidad del Proyecto
+
+#### 6.1 Viabilidad técnica
+
+| Pregunta | Evidencia | ¿Viable? |
+|---|---|---|
+| ¿La solución funciona? | Las 25 historias del backlog están implementadas y probadas: 53 pruebas automáticas de backend y 3 E2E pasando, 90 % de cobertura. | Sí |
+| ¿Se puede operar en la nube? | Desplegada en Render (backend + PostgreSQL) y Vercel (frontend) con despliegue automático; probada contra PostgreSQL real. Ver página Despliegue. | Sí |
+| ¿Se puede mantener? | Código con estándar de nombres y análisis estático (ruff, oxlint), CI que bloquea cambios con errores, rama `main` protegida, infraestructura como código (`render.yaml`). | Sí |
+| ¿Depende de algo frágil? | La IA es opcional: si la API de Claude falla, no hay key o no hay saldo, el sistema usa reglas locales y nunca se cae (riesgo R3 contenido). | Sí, con respaldo |
+| ¿Es segura? | Contraseñas con hash, tokens con expiración, roles validados en el backend, HTTPS, secretos solo en variables de entorno, CORS restringido; a la IA no se le envían nombres de distribuidores (riesgo R8). | Sí |
+| ¿Puede crecer? | Backend sin estado (JWT): se escala subiendo de plan sin tocar código. La base cambia con `DATABASE_URL`. | Sí |
+
+**Limitación técnica reconocida:** el plan gratuito apaga el backend tras 15 minutos sin uso y la base gratuita vence a los 30 días. Para la operación real se presupuestó un plan pago (ver 6.3). También se agregó a la mitigación de R2 un respaldo con `pg_dump`.
+
+#### 6.2 Viabilidad operativa
+
+| Pregunta | Evidencia | ¿Viable? |
+|---|---|---|
+| ¿Los usuarios lo pueden usar sin ayuda? | Pruebas iniciales (21/10/2026): 3 de 4 tareas sin ayuda y satisfacción 5/5; los hallazgos ya se corrigieron. Resultados formales: ver sección de Pruebas de Usabilidad. | Sí *(confirmar con las pruebas formales)* |
+| ¿Se ajusta al proceso real del negocio? | Está construido sobre el flujo de una panadería de canal cerrado: compra de insumos → receta → venta a distribuidor → factura. Usa las fichas técnicas y los insumos reales que entregó Mauricio. | Sí |
+| ¿Requiere infraestructura que el negocio no tiene? | No. Funciona en el navegador de un celular o computador, sin instalar nada. | Sí |
+| ¿Cada persona ve solo lo que necesita? | Dos roles: el administrador ve todo; el personal de producción solo consulta el inventario (riesgo R6: interfaz mínima para quien más rechaza el cambio). | Sí |
+| ¿Hay material de apoyo? | Manual de usuario con capturas para cada rol, accesible desde la propia app, y sección de problemas comunes. | Sí |
+| ¿Qué pasa si el sistema no está disponible? | Mauricio puede seguir con su Excel mientras tanto (mitigación de R1) y los datos quedan en la base cuando vuelve. | Sí |
+
+**Riesgo operativo principal:** la adopción del personal de producción (R6). Se mitiga con la interfaz de solo consulta, el manual y una capacitación corta en la entrega.
+
+#### 6.3 Análisis costo-beneficio
+
+**Costos** (del Caso de Negocio v2):
+
+| Concepto | Valor |
+|---|---|
+| Presupuesto pre-operación total (incluye personal y equipos a valor de referencia) | $26.110.000 |
+| Del cual es **dinero que efectivamente sale** (dominio, hosting de pruebas, créditos de IA, transporte, registro de software, material de demostración) | $1.110.000 |
+| Del cual es **costo de oportunidad** (2 desarrolladores estudiantes que no cobran + portátiles que ya existían) | $25.000.000 |
+| Operación mensual, escenario de producción estable (costos fijos $315.000 + variables de 10 distribuidores y 200 facturas leídas por IA $70.000) | $385.000/mes |
+| Operación mensual, escenario actual en planes gratuitos (solo IA y soporte) | aprox. $200.000/mes |
+
+**Beneficios mensuales estimados** (supuestos a validar con Mauricio):
+
+| Beneficio | Supuesto | Valor mensual |
+|---|---|---|
+| Tiempo administrativo ahorrado | Hoy dedica unas 8 h/semana a actualizar los Excel de inventario, ventas y costeo; con el sistema bajan a unas 3 h (el inventario se descuenta solo, las facturas y los análisis salen solos). Son 5 h/semana ≈ 20 h/mes, valoradas a $20.000/h. | $400.000 |
+| Menos desperdicio de insumos | Compras de insumos de unos $3.000.000/mes; con alertas, recetas sugeridas según el inventario y control de compras se evita un 3 % de compras de más o insumos vencidos. | $90.000 |
+| Pedidos que no se pierden por falta de insumo | El Acta del 5/08/2026 registra que "en ocasiones se agotan ciertos insumos". Supuesto: evitar 2 pedidos perdidos al mes de 30 unidades, con ganancia de unos $400 por unidad. | $24.000 |
+| **Total beneficio estimado** | | **$514.000/mes** |
+
+Hay además beneficios que no se cuantifican aquí: precios fijados con el margen real de cada producto (antes no se conocía), ideas para recuperar distribuidores que están pidiendo menos y facturas sin digitar a mano.
+
+**Resultado:**
+
+| Escenario | Beneficio neto mensual | Recuperación del dinero que sale en pre-operación ($1.110.000) |
+|---|---|---|
+| Producción estable (planes pagos) | $514.000 − $385.000 = **$129.000/mes** | ≈ **9 meses** |
+| Actual (planes gratuitos) | $514.000 − $200.000 = **$314.000/mes** | ≈ **4 meses** |
+| Escenario pesimista (la mitad del beneficio: $257.000) con planes pagos | **−$128.000/mes** | No se recupera |
+
+**Lectura honesta del análisis:**
+
+- Si se contara el desarrollo a precio de mercado ($26.110.000), un solo negocio no lo recupera en un plazo razonable (más de 15 años). El proyecto es viable porque el desarrollo es académico y no lo paga el cliente; lo que paga La Amassadera es la operación.
+- El resultado depende sobre todo del **tiempo ahorrado**: si el ahorro real de Mauricio es menor a unas 14 horas al mes, en el escenario de planes pagos el sistema cuesta más de lo que ahorra. Por eso la primera acción recomendada es **medir con Mauricio** sus horas reales de administración antes y después de un mes de uso.
+- La palanca más barata es el **costo de operación**: mientras el volumen sea bajo, los planes gratuitos (más un respaldo periódico de la base) dejan un beneficio neto positivo incluso con la mitad del beneficio estimado ($257.000 − $200.000 = $57.000/mes).
+- Como producto comercial para otras panaderías de canal cerrado (segmento de la Sección 2), el costo de desarrollo se reparte entre varios clientes y la operación por cliente baja, porque el hosting es compartido.
+
+### Conclusión del Caso de Negocio
+
+El proyecto **es viable técnica y operativamente**. La aplicación está terminada, probada, desplegada en una nube pública y documentada para sus dos tipos de usuario. Además está construida sobre el proceso real de La Amassadera, lo que reduce el riesgo de que el equipo vuelva a Excel.
+
+**Económicamente es viable para La Amassadera con condiciones.** Con los supuestos de este análisis, el sistema ahorra más de lo que cuesta operarlo ($129.000 a $314.000 al mes de beneficio neto, según el plan de hosting) y el dinero de pre-operación se recupera en 4 a 9 meses. El beneficio depende sobre todo del tiempo administrativo que Mauricio deje de gastar, así que recomendamos:
+
+1. **Operar en los planes gratuitos** mientras el volumen sea bajo, con respaldo periódico de la base, y pasar a planes pagos solo cuando el uso diario lo justifique.
+2. **Medir el beneficio real** durante el primer mes (horas de administración, pedidos perdidos por falta de insumo, compras de más) y actualizar este análisis con esos datos.
+3. **Validar con Mauricio** los presupuestos de la v2 y los supuestos de beneficio (acuerdo pendiente de la Review del Sprint 2).
+
+Esto es coherente con la misión y visión del negocio (Sección 1): las decisiones de compra, producción y precio pasan a basarse en datos del propio negocio y no en la memoria del dueño, con un costo que un negocio pequeño puede asumir.
