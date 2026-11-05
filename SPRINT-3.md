@@ -218,3 +218,20 @@ El proyecto **es viable técnica y operativamente**. La aplicación está termin
 3. **Validar con Mauricio** los presupuestos de la v2 y los supuestos de beneficio (acuerdo pendiente de la Review del Sprint 2).
 
 Esto es coherente con la misión y visión del negocio (Sección 1): las decisiones de compra, producción y precio pasan a basarse en datos del propio negocio y no en la memoria del dueño, con un costo que un negocio pequeño puede asumir.
+
+## Ceremonias del Equipo y Acuerdos con el Cliente — Sprint 3
+
+| Tipo de ceremonia | Fecha | Participantes | Resumen / temas tratados | Evidencia |
+|---|---|---|---|---|
+| Sprint Planning | COMPLETAR | Valentina Zapata, Jerónimo Ramírez, Mauricio Acosta Zapata | Sprint goal; se priorizaron HU-07, HU-12, HU-18, HU-22, la activación de la IA para facturas, las pruebas de usabilidad formales, el manual y el despliegue. | COMPLETAR |
+| Seguimiento / Daily | COMPLETAR | Valentina Zapata, Jerónimo Ramírez | Avance de las historias; se encontró que el `.env` no se cargaba (causa de que la IA no funcionara); se agregó la edición del precio de venta al escribir el manual. | COMPLETAR |
+| Pruebas de usabilidad | COMPLETAR | Jerónimo Ramírez + participantes | Ver sección de Pruebas de Usabilidad. | COMPLETAR |
+| Sprint Review con el cliente (pitch) | COMPLETAR | Equipo + Mauricio Acosta Zapata | Sprint goal, avances, deudas, demo de la app desplegada y entrega del manual. | COMPLETAR |
+| Retrospectiva | COMPLETAR | Valentina Zapata, Jerónimo Ramírez | COMPLETAR | COMPLETAR |
+
+**Acuerdos pendientes de sprints anteriores:**
+
+| Acuerdo | Responsable | Estado |
+|---|---|---|
+| Revisar y activar la API key de Claude para la lectura de facturas (Review Sprint 2) | Valentina Zapata | Cumplido: corregida la carga del `.env`; la key se configura en Render |
+| Validar los presupuestos del Caso de Negocio v2 | Mauricio Acosta / equipo | COMPLETAR |
