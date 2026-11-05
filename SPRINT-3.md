@@ -141,9 +141,9 @@ Las secciones 1 a 3 (Sprint 1) y 4 a 5 (Sprint 2) se mantienen. En esta versión
 
 > Todos los valores en pesos colombianos (COP) son estimaciones del equipo con supuestos explícitos. Los presupuestos del Caso de Negocio v2 siguen pendientes de validar con Mauricio (acuerdo de la Review del Sprint 2), así que los beneficios de abajo también deben confirmarse con él.
 
-### Sección 6. Viabilidad del Proyecto
+**Sección 6. Viabilidad del Proyecto**
 
-#### 6.1 Viabilidad técnica
+**6.1 Viabilidad técnica**
 
 | Pregunta | Evidencia | ¿Viable? |
 |---|---|---|
@@ -156,7 +156,7 @@ Las secciones 1 a 3 (Sprint 1) y 4 a 5 (Sprint 2) se mantienen. En esta versión
 
 **Limitación técnica reconocida:** el plan gratuito apaga el backend tras 15 minutos sin uso y la base gratuita vence a los 30 días. Para la operación real se presupuestó un plan pago (ver 6.3). También se agregó a la mitigación de R2 un respaldo con `pg_dump`.
 
-#### 6.2 Viabilidad operativa
+**6.2 Viabilidad operativa**
 
 | Pregunta | Evidencia | ¿Viable? |
 |---|---|---|
@@ -169,7 +169,7 @@ Las secciones 1 a 3 (Sprint 1) y 4 a 5 (Sprint 2) se mantienen. En esta versión
 
 **Riesgo operativo principal:** la adopción del personal de producción (R6). Se mitiga con la interfaz de solo consulta, el manual y una capacitación corta en la entrega.
 
-#### 6.3 Análisis costo-beneficio
+**6.3 Análisis costo-beneficio**
 
 **Costos** (del Caso de Negocio v2):
 
@@ -207,7 +207,7 @@ Hay además beneficios que no se cuantifican aquí: precios fijados con el marge
 - La palanca más barata es el **costo de operación**: mientras el volumen sea bajo, los planes gratuitos (más un respaldo periódico de la base) dejan un beneficio neto positivo incluso con la mitad del beneficio estimado ($257.000 − $200.000 = $57.000/mes).
 - Como producto comercial para otras panaderías de canal cerrado (segmento de la Sección 2), el costo de desarrollo se reparte entre varios clientes y la operación por cliente baja, porque el hosting es compartido.
 
-### Conclusión del Caso de Negocio
+**Conclusión del Caso de Negocio**
 
 El proyecto **es viable técnica y operativamente**. La aplicación está terminada, probada, desplegada en una nube pública y documentada para sus dos tipos de usuario. Además está construida sobre el proceso real de La Amassadera, lo que reduce el riesgo de que el equipo vuelva a Excel.
 
