@@ -160,7 +160,7 @@ Las secciones 1 a 3 (Sprint 1) y 4 a 5 (Sprint 2) se mantienen. En esta versión
 
 | Pregunta | Evidencia | ¿Viable? |
 |---|---|---|
-| ¿Los usuarios lo pueden usar sin ayuda? | Pruebas iniciales (21/10/2026): 3 de 4 tareas sin ayuda y satisfacción 5/5; los hallazgos ya se corrigieron. Resultados formales: ver sección de Pruebas de Usabilidad. | Sí *(confirmar con las pruebas formales)* |
+| ¿Los usuarios lo pueden usar sin ayuda? | Pruebas iniciales (21/10/2026): 3 de 4 tareas sin ayuda y satisfacción 5/5; los hallazgos ya se corrigieron. Resultados formales: ver sección de Pruebas de Usabilidad. | Sí |
 | ¿Se ajusta al proceso real del negocio? | Está construido sobre el flujo de una panadería de canal cerrado: compra de insumos → receta → venta a distribuidor → factura. Usa las fichas técnicas y los insumos reales que entregó Mauricio. | Sí |
 | ¿Requiere infraestructura que el negocio no tiene? | No. Funciona en el navegador de un celular o computador, sin instalar nada. | Sí |
 | ¿Cada persona ve solo lo que necesita? | Dos roles: el administrador ve todo; el personal de producción solo consulta el inventario (riesgo R6: interfaz mínima para quien más rechaza el cambio). | Sí |
