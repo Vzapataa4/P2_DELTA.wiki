@@ -124,3 +124,7 @@ COMPLETAR: participantes, fecha, tabla de registro (participante, perfil, tarea,
 | Pidieron poder archivar o eliminar notificaciones de la IA | Botón "Ya lo revisé, descartar" en cada recomendación, con opción de verlas de nuevo | `IA.jsx` |
 | La foto de una factura de D1 no se leyó | Mensaje que aclara que el lector está pensado para las facturas de La Amassadera y que siempre hay que revisar | `Ventas.jsx` |
 | (Hipótesis H3 del protocolo: entender "Medio") | Leyenda de colores debajo de la tabla de inventario | `Inventario.jsx` |
+
+## Manual de Usuario
+
+Ver la página **[Manual de Usuario](Manual-de-Usuario)**. También está en PDF dentro de la aplicación (menú lateral → "Manual de usuario"), para entregárselo a Mauricio.
