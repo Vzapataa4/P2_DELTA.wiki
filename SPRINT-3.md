@@ -88,3 +88,23 @@ $ APP_URL=http://localhost:5173 python3 -m pytest e2e -v
 ```
 
 No se encontraron errores en esta ronda de pruebas automáticas.
+
+## Pruebas Automáticas de Software
+
+Se mantiene la estrategia del Sprint 2 (ver página SPRINT 2): mínimo una prueba de happy path y una de flujo alterno por funcionalidad, con trazabilidad HU → CA → CP en el nombre de cada prueba. Lo nuevo de este sprint:
+
+| Funcionalidad | Tipo de prueba | Justificación |
+|---|---|---|
+| Compras por proveedor (HU-07) | Integración con verificación de efecto secundario | La regla importante es que la compra suba el inventario; se verifica la cantidad después de cada caso, incluidos los rechazados. |
+| Factura básica (HU-12) | Integración + reglas de negocio | Las reglas (mismo distribuidor, sin doble factura) son las que evitan errores con el cliente; cada una tiene su código de respuesta. |
+| Comparar periodos (HU-18) | Integración con fechas controladas | Las ventas de prueba se mueven a 2020 para que el resultado sea exacto y no dependa de la fecha en que corre la prueba. |
+| Ideas de marketing (HU-22) | Unitaria sobre la regla + doble de prueba (mock) de la IA | La IA no es determinista. Se prueba la regla con datos armados a mano y, con un cliente falso de Anthropic, que no se filtren nombres y que una falla caiga en las reglas. |
+| Lectura de factura con IA | Doble de prueba (mock) de la IA | Valida el contrato de la respuesta (JSON, líneas en 0 descartadas, texto ilegible → llenado manual) sin gastar créditos ni depender de internet. |
+| Flujo completo (login, compra, venta, factura, roles) | **E2E en navegador** con Playwright (planeado en Sprint 2) | Es la única forma de validar frontend y backend juntos, como los usa Mauricio. |
+
+**Estado actual**
+
+- **53 pruebas automáticas de backend + 3 E2E**, todas pasando.
+- **Cobertura de código: 90 %** (piso del pipeline: 85 %). Lo no cubierto es sobre todo la llamada real a la API de IA y el script de datos de demostración.
+- Análisis estático: `ruff` sin errores y `oxlint` con 0 advertencias.
+- **Pipeline:** se agregó el job `e2e` a `.github/workflows/ci.yml`. Levanta backend y frontend en la máquina de GitHub y corre las pruebas en Chromium después de que pasan `backend` y `frontend`.
