@@ -45,3 +45,46 @@ En las Reviews de los Sprints 1 y 2 Mauricio pidió activar la lectura automáti
 
 **Mejora: editar el precio de venta**
 Escribiendo el manual de usuario notamos que una receta creada sin precio no se podía corregir después (la ganancia quedaba en $0 para siempre). Se agregó `PATCH /api/recetas/{id}/precio` y el botón "Editar precio" en la tabla de recetas. Las ventas pasadas conservan el precio con el que se registraron.
+
+## Casos de Prueba — Sprint 3
+
+Conexión HU → Criterio de Aceptación (CA) → Caso de Prueba (CP). Las pruebas están en `backend/tests/test_sprint3.py` y se ejecutaron con `pytest`: **53/53 pasando** (25 de Sprint 1 + 14 de Sprint 2 + 14 de Sprint 3).
+
+| HU | CP | Tipo | Prueba automatizada | Resultado |
+|---|---|---|---|---|
+| HU-07 | CP-07.1 | Happy path | `test_hu07_compra_suma_inventario_y_agrupa_por_proveedor_happy_path` (1.000 + 5.000 gr = 6.000; dos proveedores ordenados por gasto) | Pasó |
+| HU-07 | CP-07.2 | Alterno | `test_hu07_compra_invalida_no_modifica_inventario_alterno` (400 sin proveedor, 404 insumo inexistente, 422 cantidad 0, 403 empleado, 400 rango invertido; inventario intacto) | Pasó |
+| HU-12 | CP-12.1 | Happy path | `test_hu12_factura_agrupa_ventas_del_pedido_happy_path` (4 × $1.500 + 3 × $2.000 = $12.000) | Pasó |
+| HU-12 | CP-12.2 | Alterno | `test_hu12_reglas_de_factura_alterno` (400 distribuidores distintos, 404 venta inexistente, 403 empleado, 409 doble factura, 422 lista vacía) | Pasó |
+| HU-18 | CP-18.1 | Happy path | `test_hu18_compara_dos_periodos_happy_path` (marzo 10 uds vs. abril 15 uds de 2020 → +50 %, ganancia $13.500) | Pasó |
+| HU-18 | CP-18.2 | Alterno | `test_hu18_periodo_sin_ventas_y_rangos_invalidos_alterno` (sin ventas → variación nula, 400 rango invertido, 403 empleado, 422 parámetro faltante) | Pasó |
+| HU-22 | CP-22.1 | Happy path | `test_hu22_ideas_salen_de_los_datos_del_negocio_happy_path` (impulsar, recuperar, fidelizar y reactivar según los datos) | Pasó |
+| HU-22 | CP-22.2 | Alterno | `test_hu22_sin_ventas_no_inventa_ideas_y_rol_alterno` | Pasó |
+| HU-22 | CP-22.3 | Privacidad | `test_hu22_a_la_ia_no_le_llegan_nombres_de_distribuidores` | Pasó |
+| HU-22 | CP-22.4 | Degradación | `test_hu22_si_la_ia_falla_se_usan_reglas_alterno` | Pasó |
+| Factura IA | CP-F.1 | Happy path | `test_factura_con_ia_activada_devuelve_lineas_para_confirmar` (descarta líneas en 0) | Pasó |
+| Factura IA | CP-F.2 | Alterno | `test_factura_con_respuesta_ilegible_pide_llenado_manual_alterno` | Pasó |
+| Precio | CP-P.1 | Happy path | `test_editar_precio_actualiza_ganancia_sin_tocar_ventas_pasadas` | Pasó |
+| Precio | CP-P.2 | Alterno | `test_editar_precio_invalido_alterno` (422 negativo, 403 empleado, 404 inexistente) | Pasó |
+
+**Pruebas E2E en navegador** (`e2e/test_flujo_navegador.py`, Playwright):
+
+| CP | Flujo | Resultado |
+|---|---|---|
+| CP-E2E.1 | Administrador entra, registra una compra, registra una venta a un distribuidor nuevo y genera su factura | Pasó |
+| CP-E2E.2 | Empleado entra, solo ve Inventario y si intenta abrir `/historial` vuelve a Inventario | Pasó |
+| CP-E2E.3 | Contraseña incorrecta muestra el error y no deja entrar | Pasó |
+
+**Evidencia de ejecución**
+
+```
+$ python3 -m pytest tests/ -v --cov=app
+...
+53 passed
+Total coverage: 90%
+
+$ APP_URL=http://localhost:5173 python3 -m pytest e2e -v
+3 passed
+```
+
+No se encontraron errores en esta ronda de pruebas automáticas.
