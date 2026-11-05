@@ -128,3 +128,9 @@ COMPLETAR: participantes, fecha, tabla de registro (participante, perfil, tarea,
 ## Manual de Usuario
 
 Ver la página **[Manual de Usuario](Manual-de-Usuario)**. También está en PDF dentro de la aplicación (menú lateral → "Manual de usuario"), para entregárselo a Mauricio.
+
+## Despliegue
+
+Ver la página **[Despliegue](Despliegue)**: arquitectura, variables de entorno, paso a paso en Render y Vercel, verificación, rollback y limitaciones del plan gratuito.
+
+**Link de la aplicación:** PENDIENTE: pegar el link de Vercel
