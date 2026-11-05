@@ -108,3 +108,19 @@ Se mantiene la estrategia del Sprint 2 (ver página SPRINT 2): mínimo una prueb
 - **Cobertura de código: 90 %** (piso del pipeline: 85 %). Lo no cubierto es sobre todo la llamada real a la API de IA y el script de datos de demostración.
 - Análisis estático: `ruff` sin errores y `oxlint` con 0 advertencias.
 - **Pipeline:** se agregó el job `e2e` a `.github/workflows/ci.yml`. Levanta backend y frontend en la máquina de GitHub y corre las pruebas en Chromium después de que pasan `backend` y `frontend`.
+
+## Pruebas de Usabilidad — Ejecución y resultados
+
+> **Sección a cargo de Jerónimo Ramírez.** Se ejecuta con el Protocolo de Pruebas de Usabilidad del Sprint 2 (tareas T1 a T9, hipótesis H1 a H5, criterios: éxito, tiempo, errores, SUS y percepción de utilidad).
+
+COMPLETAR: participantes, fecha, tabla de registro (participante, perfil, tarea, éxito, tiempo, errores, observaciones), puntaje SUS, verificación de hipótesis, análisis, conclusiones, ajustes aplicados y ajustes planeados para el Sprint 4.
+
+**Ajustes ya aplicados en este sprint a partir de las pruebas iniciales del 21/10/2026:**
+
+| Hallazgo (21/10/2026) | Ajuste aplicado | Dónde |
+|---|---|---|
+| Sugirieron aumentar el tamaño de la letra | Letra base de 16 px a 17 px: crecen textos, botones y espacios de forma pareja | `frontend/src/index.css` |
+| A un usuario nuevo le costó encontrar "Insumos" en el menú | Íconos en todas las opciones del menú y nombre más claro: "Inventario de insumos" | `Layout.jsx` |
+| Pidieron poder archivar o eliminar notificaciones de la IA | Botón "Ya lo revisé, descartar" en cada recomendación, con opción de verlas de nuevo | `IA.jsx` |
+| La foto de una factura de D1 no se leyó | Mensaje que aclara que el lector está pensado para las facturas de La Amassadera y que siempre hay que revisar | `Ventas.jsx` |
+| (Hipótesis H3 del protocolo: entender "Medio") | Leyenda de colores debajo de la tabla de inventario | `Inventario.jsx` |
