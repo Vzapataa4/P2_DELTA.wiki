@@ -117,15 +117,15 @@ Se mantiene la estrategia del Sprint 2 (ver página SPRINT 2): mínimo una prueb
 
 | Participante | Perfil | Tarea | Éxito (sí/no) | Tiempo (s) | Errores | Observaciones |
 |---|---|---|---|---|---|---|
-|Maurcio Acosta | Administrador | “Entra al sistema con tu cuenta.” | sí | 10 | 0 | El Administrador entro sin problema a su perfil. |
-|Maurcio Acosta | Administrador | “Llegó una factura de un distribuidor (se entrega una foto). Regístrala para que el inventario quede al día.” |  |  |  |  |
-|Maurcio Acosta | Administrador | “Quieres saber qué insumos te conviene comprar ya. Encuéntralos.” |  |  |  |  |
-|Maurcio Acosta | Administrador | “Recibiste 5.000 gr de harina. Deja el inventario actualizado.” |  |  |  |  |
-|Maurcio Acosta | Administrador | “Tienes la receta de un pan nuevo en un Excel. Agrégala al sistema y define a cuánto la vendes.” |  |  |  |  |
-|Maurcio Acosta | Administrador | “¿Cuál producto te deja más ganancia y cuál se vende más?” |  |  |  |  |
-|Maurcio Acosta | Administrador | “Crea una cuenta para un nuevo empleado.” |  |  |  |  |
-|Maurcio Acosta | Administrador | “Entra con tu cuenta y revisa si alcanza la mantequilla para mañana.” |  |  |  |  |
-|Maurcio Acosta | Administrador | “Intenta ver cuánto se ha vendido este mes.” (se espera que no pueda y que el mensaje sea claro) |  |  |  |  |
+|Mauricio Acosta | Administrador | “Entra al sistema con tu cuenta.” | sí | 10 | 0 | El Administrador entro sin problema a su perfil. |
+|Mauricio Acosta | Administrador | “Llegó una factura de un distribuidor (se entrega una foto). Regístrala para que el inventario quede al día.” | sí | 45 | 0 | La funcionalidad fue muy clara y fácil de entender por lo que el Administrador pudo completar la tarea sin problemas. |
+|Mauricio Acosta | Administrador | “Quieres saber qué insumos te conviene comprar ya. Encuéntralos.” | sí | 7 | 1 | Al principio se metió en un menú que no era pero una vez encontrado lo hizo perfectamente. |
+|Mauricio Acosta | Administrador | “Recibiste 5.000 gr de harina. Deja el inventario actualizado.” | sí | 20 | 0 | El Administrador entro sin problema y pudo añadir la cantidad total llegada al negocio sin inconvenientes. |
+|Mauricio Acosta | Administrador | “Tienes la receta de un pan nuevo en un Excel. Agrégala al sistema y define a cuánto la vendes.” | sí | 23 | 0 | Administrador pudo sin problemas agregar el Excel ya que la aplicación dice muy claro el apartado donde se puede realizar la tarea. |
+|Mauricio Acosta | Administrador | “¿Cuál producto te deja más ganancia y cuál se vende más?” | sí | 5 | 0 | La pagina web es muy clara con la información suministrada por lo que observar las ganancias y ventas es muy fácil y pudo hacerlo sin problemas. |
+|Mauricio Acosta | Administrador | “Crea una cuenta para un nuevo empleado.” | sí | 62 | 0 | El Administrador pudo crear sin problemas la nueva cuenta el tiempo es largo únicamente por la información pedida sin embargo fue muy fácil realizar con éxito la tarea. |
+| Valentina Arango | Empleados de Producción | “Entra con tu cuenta y revisa si alcanza la mantequilla para mañana.” | sí | 20 | 1 | El único error fue que digito mal su usuario pero una vez iniciado sesión pudo realizar la tarea con éxito. |
+| Felipe Acosta | Empleados de Producción | “Intenta ver cuánto se ha vendido este mes.” (se espera que no pueda y que el mensaje sea claro) | sí | 0 |  | El Empleado inicio sesión sin problemas y no logro ver las ventas de este mes sin embargo decía que no podía hacerlo por lo que la tarea fue un éxito. |
 
 
 
