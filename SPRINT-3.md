@@ -113,6 +113,86 @@ Se mantiene la estrategia del Sprint 2 (ver página SPRINT 2): mínimo una prueb
 
 > **Sección a cargo de Jerónimo Ramírez.** Se ejecuta con el Protocolo de Pruebas de Usabilidad del Sprint 2 (tareas T1 a T9, hipótesis H1 a H5, criterios: éxito, tiempo, errores, SUS y percepción de utilidad).
 
+## Protocolo de Pruebas de Usabilidad
+
+**Alcance:** en el Sprint 2 se planea el protocolo; la ejecución formal con los usuarios finales es en el Sprint 3. El 21 de octubre de 2026 el equipo ya realizó 4 pruebas de usabilidad iniciales con clientes y administradores; sus resultados están en la página SPRINT 2 de esta Wiki ("Análisis de Resultados y Conclusiones: Pruebas de Usabilidad").
+
+**Objetivo**
+
+Verificar que las personas que van a usar La Amassadera Inteligente en su trabajo diario pueden completar sus tareas principales sin ayuda, rápido y sin errores.
+
+**Participantes (usuarios finales)**
+
+| Perfil | Cantidad | Por qué |
+|---|---|---|
+| Administrador (Mauricio Acosta) | 1 | Es el dueño y quien usa todas las funciones, incluidas las financieras. |
+| Personal de producción | 2 a 3 | Usan solo el inventario; son los que más rechazan cambios respecto a Excel (riesgo R6). |
+
+Cada sesión es individual, de unos 25 minutos, con un moderador que habla lo mínimo y un observador que anota. Se usa la versión desplegada del MVP con datos de ejemplo, y se pide a cada persona pensar en voz alta.
+
+**Tareas**
+
+Las tareas se redactan como objetivos reales de la persona, sin decir dónde hacer clic.
+
+| # | Perfil | Tarea (lo que se le dice al participante) | HU relacionada |
+|---|---|---|---|
+| T1 | Administrador | "Entra al sistema con tu cuenta." | HU-01 |
+| T2 | Administrador | "Llegó una factura de un distribuidor (se entrega una foto). Regístrala para que el inventario quede al día." | HU-09, HU-10 |
+| T3 | Administrador | "Quieres saber qué insumos te conviene comprar ya. Encuéntralos." | HU-05, HU-23 |
+| T4 | Administrador | "Recibiste 5.000 gr de harina. Deja el inventario actualizado." | HU-06 |
+| T5 | Administrador | "Tienes la receta de un pan nuevo en un Excel. Agrégala al sistema y define a cuánto la vendes." | HU-13, HU-15 |
+| T6 | Administrador | "¿Cuál producto te deja más ganancia y cuál se vende más?" | HU-15, HU-17 |
+| T7 | Administrador | "Crea una cuenta para un nuevo empleado." | HU-02 |
+| T8 | Producción | "Entra con tu cuenta y revisa si alcanza la mantequilla para mañana." | HU-08 |
+| T9 | Producción | "Intenta ver cuánto se ha vendido este mes." (se espera que no pueda y que el mensaje sea claro) | RNF Roles |
+
+**Hipótesis**
+
+| # | Hipótesis (basada en el diseño y supuestos previos) |
+|---|---|
+| H1 | El personal de producción encuentra el estado de un insumo en menos de 30 segundos gracias a los colores verde, naranja y rojo. |
+| H2 | El administrador completa el registro de una venta desde la foto de la factura en menos de 2 minutos, más rápido que su proceso actual en Excel. |
+| H3 | Al menos 4 de cada 5 participantes entienden sin explicación qué significa "Medio" en las alertas de inventario. |
+| H4 | La importación de recetas desde Excel se completa sin ayuda, porque el sistema muestra lo que leyó antes de guardar. |
+| H5 | El empleado entiende por qué no puede ver las ventas (el mensaje de acceso denegado es claro y no lo frustra). |
+
+**Preguntas de investigación**
+
+Cada pregunta está alineada con una o más tareas.
+
+| # | Pregunta | Tareas |
+|---|---|---|
+| P1 | ¿Se encuentra rápido el inventario y se interpretan bien los colores de alerta? | T3, T8 |
+| P2 | ¿Se entiende que la lectura de la factura es una sugerencia que hay que revisar antes de confirmar? | T2 |
+| P3 | ¿El flujo de crear una receta desde Excel es claro, incluido el campo de unidad de medida y el precio de venta? | T5 |
+| P4 | ¿La navegación lateral permite llegar a cada función sin ayuda? | T1 a T9 |
+| P5 | ¿Los mensajes de error y de permisos son comprensibles? | T7, T9 |
+
+**Criterios de evaluación (medibles)**
+
+| Criterio | Cómo se mide | Meta |
+|---|---|---|
+| Tasa de éxito | Porcentaje de tareas completadas sin ayuda del moderador | 80% o más por tarea |
+| Tiempo en la tarea | Segundos desde que se lee la tarea hasta que se completa | T3 y T8 menos de 30 s; T2 menos de 120 s |
+| Errores | Número de clics o acciones equivocadas por tarea | 2 o menos por tarea |
+| Satisfacción | Cuestionario SUS (10 preguntas) al final de la sesión | Puntaje de 68 o más |
+| Percepción de utilidad | Pregunta final: "¿preferirías esto a tu Excel actual?" (sí/no y por qué) | 80% responde sí |
+
+**Registro de resultados (se llena en el Sprint 3)**
+
+| Participante | Perfil | Tarea | Éxito (sí/no) | Tiempo (s) | Errores | Observaciones |
+|---|---|---|---|---|---|---|
+|Maurcio Acosta | Administrador | “Entra al sistema con tu cuenta.” | sí | 10 | 0 | El Administrador entro sin problema a su perfil. |
+|Maurcio Acosta | Administrador | “Entra al sistema con tu cuenta.” | sí | 10 | 0 | El Administrador entro sin problema a su perfil. |
+|Maurcio Acosta | Administrador | “Entra al sistema con tu cuenta.” | sí | 10 | 0 | El Administrador entro sin problema a su perfil. |
+|Maurcio Acosta | Administrador | “Entra al sistema con tu cuenta.” | sí | 10 | 0 | El Administrador entro sin problema a su perfil. |
+
+**Qué se hace con los resultados**
+
+Los problemas encontrados se registran como issues en GitHub Projects, con severidad (bloqueante, mayor o menor), y se priorizan en el Backlog del Sprint 3 junto con Mauricio.
+
+
+
 COMPLETAR: participantes, fecha, tabla de registro (participante, perfil, tarea, éxito, tiempo, errores, observaciones), puntaje SUS, verificación de hipótesis, análisis, conclusiones, ajustes aplicados y ajustes planeados para el Sprint 4.
 
 **Ajustes ya aplicados en este sprint a partir de las pruebas iniciales del 21/10/2026:**
