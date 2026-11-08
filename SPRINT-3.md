@@ -111,7 +111,7 @@ Se mantiene la estrategia del Sprint 2 (ver página SPRINT 2): mínimo una prueb
 
 ## Pruebas de Usabilidad — Ejecución y resultados
 
-## Registro de resultados
+**Registro de resultados**
 
 | Participante | Perfil | Tarea | Éxito (sí/no) | Tiempo (s) | Errores | Observaciones |
 |---|---|---|---|---|---|---|
@@ -213,7 +213,7 @@ Respecto a las hipótesis, H1, H4 y H5 se cumplen. El personal de producción en
 
 Frente a las preguntas de investigación, las funciones principales (registro de facturas, importación de recetas, consulta de inventario y consulta de ganancias) fueron comprendidas sin ayuda, la navegación lateral permitió llegar a casi todas las funciones sin errores, con la única excepción de T3, y los mensajes de permisos fueron comprensibles. La interpretación de los colores de alerta no se verificó de forma directa, por lo que solo se puede afirmar que el inventario se encontró con rapidez.
 
-Conclusiones
+**Conclusiones**
 
 El sistema cumple los cinco criterios de evaluación definidos en el protocolo: éxito, tiempo, errores, satisfacción y percepción de utilidad. Los usuarios finales completaron sus tareas principales sin ayuda, con rapidez y con solo dos errores menores en total, y calificaron el sistema con un SUS de 94,2. No se encontraron problemas bloqueantes ni mayores; los hallazgos menores se relacionan con la ubicación de la función de compras (T3), la digitación del usuario al iniciar sesión (T8) y la extensión del formulario de empleados (T7). El control de roles funciona correctamente, y los tres participantes prefieren el sistema frente a Excel, lo que reduce el riesgo de rechazo al cambio. En conjunto, los resultados validan de forma inicial que el sistema es usable y útil para su público objetivo.
 
