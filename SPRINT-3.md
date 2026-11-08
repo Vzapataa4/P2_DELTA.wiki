@@ -125,7 +125,7 @@ Se mantiene la estrategia del Sprint 2 (ver página SPRINT 2): mínimo una prueb
 |Mauricio Acosta | Administrador | “¿Cuál producto te deja más ganancia y cuál se vende más?” | sí | 5 | 0 | La pagina web es muy clara con la información suministrada por lo que observar las ganancias y ventas es muy fácil y pudo hacerlo sin problemas. |
 |Mauricio Acosta | Administrador | “Crea una cuenta para un nuevo empleado.” | sí | 62 | 0 | El Administrador pudo crear sin problemas la nueva cuenta el tiempo es largo únicamente por la información pedida sin embargo fue muy fácil realizar con éxito la tarea. |
 | Valentina Arango | Empleados de Producción | “Entra con tu cuenta y revisa si alcanza la mantequilla para mañana.” | sí | 20 | 1 | El único error fue que digito mal su usuario pero una vez iniciado sesión pudo realizar la tarea con éxito. |
-| Felipe Acosta | Empleados de Producción | “Intenta ver cuánto se ha vendido este mes.” (se espera que no pueda y que el mensaje sea claro) | sí | 0 |  | El Empleado inicio sesión sin problemas y no logro ver las ventas de este mes sin embargo decía que no podía hacerlo por lo que la tarea fue un éxito. |
+| Felipe Acosta | Empleados de Producción | “Intenta ver cuánto se ha vendido este mes.” (se espera que no pueda y que el mensaje sea claro) | sí | 7 | 0 | El Empleado inicio sesión sin problemas y no logro ver las ventas de este mes sin embargo decía que no podía hacerlo por lo que la tarea fue un éxito. |
 
 
 
