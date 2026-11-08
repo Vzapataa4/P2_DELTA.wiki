@@ -111,25 +111,110 @@ Se mantiene la estrategia del Sprint 2 (ver página SPRINT 2): mínimo una prueb
 
 ## Pruebas de Usabilidad — Ejecución y resultados
 
-> **Sección a cargo de Jerónimo Ramírez.** Se ejecuta con el Protocolo de Pruebas de Usabilidad del Sprint 2 (tareas T1 a T9, hipótesis H1 a H5, criterios: éxito, tiempo, errores, SUS y percepción de utilidad).
-
-
+## Registro de resultados
 
 | Participante | Perfil | Tarea | Éxito (sí/no) | Tiempo (s) | Errores | Observaciones |
 |---|---|---|---|---|---|---|
-|Mauricio Acosta | Administrador | “Entra al sistema con tu cuenta.” | sí | 10 | 0 | El Administrador entro sin problema a su perfil. |
-|Mauricio Acosta | Administrador | “Llegó una factura de un distribuidor (se entrega una foto). Regístrala para que el inventario quede al día.” | sí | 45 | 0 | La funcionalidad fue muy clara y fácil de entender por lo que el Administrador pudo completar la tarea sin problemas. |
-|Mauricio Acosta | Administrador | “Quieres saber qué insumos te conviene comprar ya. Encuéntralos.” | sí | 7 | 1 | Al principio se metió en un menú que no era pero una vez encontrado lo hizo perfectamente. |
-|Mauricio Acosta | Administrador | “Recibiste 5.000 gr de harina. Deja el inventario actualizado.” | sí | 20 | 0 | El Administrador entro sin problema y pudo añadir la cantidad total llegada al negocio sin inconvenientes. |
-|Mauricio Acosta | Administrador | “Tienes la receta de un pan nuevo en un Excel. Agrégala al sistema y define a cuánto la vendes.” | sí | 23 | 0 | Administrador pudo sin problemas agregar el Excel ya que la aplicación dice muy claro el apartado donde se puede realizar la tarea. |
-|Mauricio Acosta | Administrador | “¿Cuál producto te deja más ganancia y cuál se vende más?” | sí | 5 | 0 | La pagina web es muy clara con la información suministrada por lo que observar las ganancias y ventas es muy fácil y pudo hacerlo sin problemas. |
-|Mauricio Acosta | Administrador | “Crea una cuenta para un nuevo empleado.” | sí | 62 | 0 | El Administrador pudo crear sin problemas la nueva cuenta el tiempo es largo únicamente por la información pedida sin embargo fue muy fácil realizar con éxito la tarea. |
-| Valentina Arango | Empleados de Producción | “Entra con tu cuenta y revisa si alcanza la mantequilla para mañana.” | sí | 20 | 1 | El único error fue que digito mal su usuario pero una vez iniciado sesión pudo realizar la tarea con éxito. |
-| Felipe Acosta | Empleados de Producción | “Intenta ver cuánto se ha vendido este mes.” (se espera que no pueda y que el mensaje sea claro) | sí | 7 | 0 | El Empleado inicio sesión sin problemas y no logro ver las ventas de este mes sin embargo decía que no podía hacerlo por lo que la tarea fue un éxito. |
+| Mauricio Acosta | Administrador | T1. "Entra al sistema con tu cuenta." | Sí | 10 | 0 | El Administrador entró sin problema a su perfil. |
+| Mauricio Acosta | Administrador | T2. "Llegó una factura de un distribuidor (se entrega una foto). Regístrala para que el inventario quede al día." | Sí | 45 | 0 | La funcionalidad fue muy clara y fácil de entender; completó la tarea sin problemas. |
+| Mauricio Acosta | Administrador | T3. "Quieres saber qué insumos te conviene comprar ya. Encuéntralos." | Sí | 7 | 1 | Al principio entró a un menú que no era, pero una vez encontrado lo hizo perfectamente. |
+| Mauricio Acosta | Administrador | T4. "Recibiste 5.000 gr de harina. Deja el inventario actualizado." | Sí | 20 | 0 | Pudo añadir la cantidad total llegada al negocio sin inconvenientes. |
+| Mauricio Acosta | Administrador | T5. "Tienes la receta de un pan nuevo en un Excel. Agrégala al sistema y define a cuánto la vendes." | Sí | 23 | 0 | Pudo agregar el Excel sin problemas, ya que la aplicación indica muy claro el apartado donde se realiza la tarea. |
+| Mauricio Acosta | Administrador | T6. "¿Cuál producto te deja más ganancia y cuál se vende más?" | Sí | 5 | 0 | La página es muy clara con la información suministrada; observar ganancias y ventas es muy fácil. |
+| Mauricio Acosta | Administrador | T7. "Crea una cuenta para un nuevo empleado." | Sí | 62 | 0 | Creó la cuenta sin problemas; el tiempo es largo únicamente por la información que se pide. |
+| Valentina Arango | Personal de producción | T8. "Entra con tu cuenta y revisa si alcanza la mantequilla para mañana." | Sí | 20 | 1 | El único error fue que digitó mal su usuario; una vez iniciada la sesión completó la tarea con éxito. |
+| Felipe Acosta | Personal de producción | T9. "Intenta ver cuánto se ha vendido este mes." (se espera que no pueda y que el mensaje sea claro) | Sí | 7 | 0 | Inició sesión sin problemas y no pudo ver las ventas; el sistema le indicó que no tenía acceso, por lo que la tarea fue un éxito. |
+
+**Cuestionario SUS**
+
+Escala de respuesta: 1 = totalmente en desacuerdo, 5 = totalmente de acuerdo.
+
+| # | Afirmación | Tipo | Cálculo |
+|---|---|---|---|
+| 1 | Creo que me gustaría usar este sistema con frecuencia. | Positiva | Respuesta − 1 |
+| 2 | Encontré el sistema innecesariamente complejo. | Negativa | 5 − Respuesta |
+| 3 | Pensé que el sistema era fácil de usar. | Positiva | Respuesta − 1 |
+| 4 | Creo que necesitaría el apoyo de una persona técnica para poder usar este sistema. | Negativa | 5 − Respuesta |
+| 5 | Encontré que las diversas funciones del sistema estaban bien integradas. | Positiva | Respuesta − 1 |
+| 6 | Pensé que había demasiada inconsistencia en este sistema. | Negativa | 5 − Respuesta |
+| 7 | Imagino que la mayoría de las personas aprenderían a usar este sistema muy rápidamente. | Positiva | Respuesta − 1 |
+| 8 | Encontré el sistema muy incómodo de usar. | Negativa | 5 − Respuesta |
+| 9 | Me sentí muy seguro/a usando el sistema. | Positiva | Respuesta − 1 |
+| 10 | Necesité aprender muchas cosas antes de poder manejar el sistema. | Negativa | 5 − Respuesta |
+
+**Puntaje final:** se suman los 10 valores calculados y se multiplica por 2,5 (resultado de 0 a 100). Meta del protocolo: 68 o más.
+
+**Puntaje SUS**
+
+| Participante | P1 | P2 | P3 | P4 | P5 | P6 | P7 | P8 | P9 | P10 | Puntaje SUS |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Mauricio Acosta | 5 | 1 | 4 | 1 | 5 | 2 | 5 | 1 | 5 | 1 | 95,0 |
+| Valentina Arango | 5 | 1 | 3 | 2 | 5 | 1 | 5 | 1 | 4 | 1 | 90,0 |
+| Felipe Acosta | 5 | 1 | 5 | 1 | 4 | 1 | 5 | 1 | 5 | 1 | 97,5 |
+| **Promedio** | 5,00 | 1,00 | 4,00 | 1,33 | 4,67 | 1,33 | 5,00 | 1,00 | 4,67 | 1,00 | **94,2** |
+
+**Percepción de utilidad**
+
+Pregunta final: "¿Preferirías esto a tu Excel actual?" (sí/no y por qué)
+
+| Participante | Perfil | ¿Lo prefiere a Excel? | Por qué |
+|---|---|---|---|
+| Mauricio Acosta | Administrador | Sí | Automatiza muchas tareas y le deja más tiempo para enfocarse en otras cosas del negocio, en vez de manejar Excel sumamente complejos. |
+| Valentina Arango | Personal de producción | Sí | Es muy fácil de usar y la información es muy clara; con los Excel se confundía y le resultaba tedioso leerlos. |
+| Felipe Acosta | Personal de producción | Sí | La información es muy clara y entendible; los Excel pueden dificultar la agilidad en las tareas más básicas y llegar a ser un caos. |
+| **Resultado** | | **3 de 3 (100%)** | |
 
 
+**Resumen de métricas**
 
-COMPLETAR: participantes, fecha, tabla de registro (participante, perfil, tarea, éxito, tiempo, errores, observaciones), puntaje SUS, verificación de hipótesis, análisis, conclusiones, ajustes aplicados y ajustes planeados para el Sprint 4.
+| Criterio | Meta | Resultado | ¿Se cumple? |
+|---|---|---|---|
+| Tasa de éxito | 80% o más por tarea | 100% (9 de 9 tareas completadas sin ayuda del moderador) | Sí |
+| Tiempo en la tarea | T3 y T8 < 30 s; T2 < 120 s | T3: 7 s · T8: 20 s · T2: 45 s | Sí |
+| Errores | 2 o menos por tarea | Máximo 1 error por tarea (2 errores en total) | Sí |
+| Satisfacción (SUS) | 68 o más |  94,2 (mínimo individual: 90,0) | Sí |
+| Percepción de utilidad | 80% responde "sí" | 3 de 3 (100%) | Sí |
+
+Tiempos del administrador: promedio de 24 s en las 7 tareas (rango de 5 a 62 s). Tiempos del personal de producción: 20 s y 7 s.
+
+**Verificación de hipótesis**
+
+| # | Hipótesis | Resultado | Veredicto |
+|---|---|---|---|
+| H1 | El personal de producción encuentra el estado de un insumo en menos de 30 segundos gracias a los colores verde, naranja y rojo. | Valentina revisó la mantequilla en 20 s (incluido el inicio de sesión), por debajo de los 30 s. |  Se cumple |
+| H2 | El administrador completa el registro de una venta desde la foto de la factura en menos de 2 minutos, más rápido que su proceso actual en Excel. | T2 se completó en 70 s, por debajo de 120 s.  | tiempo cumplido |
+| H3 | Al menos 4 de cada 5 participantes entienden sin explicación qué significa "Medio" en las alertas de inventario. | Si todos los participantes entendieron bien que quiere decir. | Se cumple |
+| H4 | La importación de recetas desde Excel se completa sin ayuda, porque el sistema muestra lo que leyó antes de guardar. | T5 se completó en 23 s, sin errores y sin ayuda. |  Se cumple |
+| H5 | El empleado entiende por qué no puede ver las ventas (el mensaje de acceso denegado es claro y no lo frustra). | Felipe no pudo ver las ventas y el sistema le indicó que no tenía acceso; la tarea se marcó como exitosa. No se registró ninguna forma frustración ya que entiende la razones del porque. |  Se cumple |
+
+**Respuesta a las preguntas de investigación**
+
+| # | Pregunta | Respuesta según los resultados |
+|---|---|---|
+| P1 | ¿Se encuentra rápido el inventario y se interpretan bien los colores de alerta? | Sí en rapidez (T3: 7 s, T8: 20 s). La interpretación de los colores no se verificó de forma directa. |
+| P2 | ¿Se entiende que la lectura de la factura es una sugerencia que hay que revisar antes de confirmar? | La tarea se completó sin errores en 45 s y la funcionalidad se percibió como clara. No se preguntó explícitamente si entendió que debía revisar la lectura. |
+| P3 | ¿El flujo de crear una receta desde Excel es claro, incluido el campo de unidad de medida y el precio de venta? | Sí. T5 se completó sin errores y el apartado se identificó fácilmente. |
+| P4 | ¿La navegación lateral permite llegar a cada función sin ayuda? | En general sí: 8 de 9 tareas sin errores de navegación. La excepción fue T3, donde el administrador entró primero a un menú equivocado. |
+| P5 | ¿Los mensajes de error y de permisos son comprensibles? | Sí. El mensaje de acceso denegado en T9 fue entendido. |
+
+## Análisis de resultados
+
+**Lo que funcionó bien**
+
+- **Eficacia total:** las 9 tareas se completaron sin ayuda del moderador (100% de éxito, frente a una meta del 80%).
+- **Eficiencia:** todos los tiempos cumplieron las metas. Las tareas con meta explícita quedaron muy por debajo: T3 en 7 s (meta < 30 s), T8 en 20 s (meta < 30 s) y T2 en 45 s (meta < 120 s).
+- **Pocos errores:** solo 2 errores en total, ninguno bloqueante, y todos dentro de la meta de 2 o menos por tarea.
+- **Claridad de las funciones principales:** el registro de facturas, la importación de recetas desde Excel y la consulta de ganancias y ventas fueron descritos como claros y fáciles.
+- **Control de roles:** el sistema bloqueó correctamente el acceso del empleado a las ventas y comunicó el motivo.
+
+## Conclusiones
+
+1. El MVP cumple los criterios de éxito, tiempo y errores definidos en el protocolo. Los usuarios finales pudieron completar sus tareas principales sin ayuda, con rapidez y casi sin errores.
+2. De las 5 hipótesis, 3 se cumplen (H1, H4, H5), 1 se cumple parcialmente (H2) y 1 no tiene evidencia suficiente (H3).
+3. No se encontraron problemas bloqueantes ni mayores. Los hallazgos son de severidad **menor** y están relacionados con navegación, retroalimentación en el inicio de sesión y extensión de un formulario.
+4. La evaluación de satisfacción (SUS) y de percepción de utilidad debe completarse para dar por cerrada esta ronda de pruebas.
+5. Se recomienda ampliar la prueba con más personal de producción, que es el perfil con mayor riesgo de rechazo al cambio desde Excel (riesgo R6).
+
 
 **Ajustes ya aplicados en este sprint a partir de las pruebas iniciales del 21/10/2026:**
 
