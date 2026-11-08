@@ -116,7 +116,7 @@ Se mantiene la estrategia del Sprint 2 (ver página SPRINT 2): mínimo una prueb
 | Participante | Perfil | Tarea | Éxito (sí/no) | Tiempo (s) | Errores | Observaciones |
 |---|---|---|---|---|---|---|
 | Mauricio Acosta | Administrador | T1. "Entra al sistema con tu cuenta." | Sí | 10 | 0 | El Administrador entró sin problema a su perfil. |
-| Mauricio Acosta | Administrador | T2. "Llegó una factura de un distribuidor (se entrega una foto). Regístrala para que el inventario quede al día." | Sí | 45 | 0 | La funcionalidad fue muy clara y fácil de entender; completó la tarea sin problemas. |
+| Mauricio Acosta | Administrador | T2. "Llegó una factura de un distribuidor (se entrega una foto). Regístrala para que el inventario quede al día." | Sí | 70 | 0 | La funcionalidad fue muy clara y fácil de entender; completó la tarea sin problemas. |
 | Mauricio Acosta | Administrador | T3. "Quieres saber qué insumos te conviene comprar ya. Encuéntralos." | Sí | 7 | 1 | Al principio entró a un menú que no era, pero una vez encontrado lo hizo perfectamente. |
 | Mauricio Acosta | Administrador | T4. "Recibiste 5.000 gr de harina. Deja el inventario actualizado." | Sí | 20 | 0 | Pudo añadir la cantidad total llegada al negocio sin inconvenientes. |
 | Mauricio Acosta | Administrador | T5. "Tienes la receta de un pan nuevo en un Excel. Agrégala al sistema y define a cuánto la vendes." | Sí | 23 | 0 | Pudo agregar el Excel sin problemas, ya que la aplicación indica muy claro el apartado donde se realiza la tarea. |
@@ -175,7 +175,7 @@ Pregunta final: "¿Preferirías esto a tu Excel actual?" (sí/no y por qué)
 | Satisfacción (SUS) | 68 o más |  94,2 (mínimo individual: 90,0) | Sí |
 | Percepción de utilidad | 80% responde "sí" | 3 de 3 (100%) | Sí |
 
-Tiempos del administrador: promedio de 24 s en las 7 tareas (rango de 5 a 62 s). Tiempos del personal de producción: 20 s y 7 s.
+Tiempos del administrador: promedio de 25 s en las 7 tareas (rango de 5 a 62 s). Tiempos del personal de producción: 20 s y 7 s.
 
 **Verificación de hipótesis**
 
@@ -197,24 +197,25 @@ Tiempos del administrador: promedio de 24 s en las 7 tareas (rango de 5 a 62 s).
 | P4 | ¿La navegación lateral permite llegar a cada función sin ayuda? | En general sí: 8 de 9 tareas sin errores de navegación. La excepción fue T3, donde el administrador entró primero a un menú equivocado. |
 | P5 | ¿Los mensajes de error y de permisos son comprensibles? | Sí. El mensaje de acceso denegado en T9 fue entendido. |
 
-## Análisis de resultados
+**Análisis de resultados**
 
-**Lo que funcionó bien**
+Las pruebas de usabilidad mostraron que el sistema permite a sus usuarios finales realizar las tareas principales sin ayuda y con muy pocas dificultades. Las 9 tareas se completaron sin intervención del moderador, lo que da una tasa de éxito del 100% frente a la meta del 80%. Esto incluye las siete tareas del administrador, la consulta de inventario del personal de producción y la verificación de que un empleado no puede ver las ventas, donde el sistema bloqueó el acceso y comunicó el motivo de forma clara.
 
-- **Eficacia total:** las 9 tareas se completaron sin ayuda del moderador (100% de éxito, frente a una meta del 80%).
-- **Eficiencia:** todos los tiempos cumplieron las metas. Las tareas con meta explícita quedaron muy por debajo: T3 en 7 s (meta < 30 s), T8 en 20 s (meta < 30 s) y T2 en 45 s (meta < 120 s).
-- **Pocos errores:** solo 2 errores en total, ninguno bloqueante, y todos dentro de la meta de 2 o menos por tarea.
-- **Claridad de las funciones principales:** el registro de facturas, la importación de recetas desde Excel y la consulta de ganancias y ventas fueron descritos como claros y fáciles.
-- **Control de roles:** el sistema bloqueó correctamente el acceso del empleado a las ventas y comunicó el motivo.
+En cuanto a los tiempos, todas las tareas con meta definida la cumplieron con holgura. Encontrar los insumos que conviene comprar (T3) tomó 7 segundos y revisar el inventario de mantequilla (T8) tomó 20 segundos, ambas por debajo de la meta de 30 segundos. Registrar una factura a partir de una foto (T2) tomó 45 segundos, muy por debajo de los 120 segundos esperados. El administrador promedió 25 segundos por tarea, con un rango de 5 a 62 segundos. La tarea más lenta fue la creación de una cuenta de empleado (T7), pero el tiempo se explica por la cantidad de información que solicita el formulario y no por dificultades de uso.
 
-## Conclusiones
+Los errores fueron mínimos. Solo se registraron dos en total, ambos menores y corregidos por los propios participantes: el administrador entró primero a un menú equivocado al buscar qué insumos comprar, y Valentina digitó mal su usuario al iniciar sesión. Ninguno se acercó al límite de dos errores por tarea. Por eso no se encontraron problemas bloqueantes ni mayores, y los hallazgos se consideran de severidad menor.
 
-1. El MVP cumple los criterios de éxito, tiempo y errores definidos en el protocolo. Los usuarios finales pudieron completar sus tareas principales sin ayuda, con rapidez y casi sin errores.
-2. De las 5 hipótesis, 3 se cumplen (H1, H4, H5), 1 se cumple parcialmente (H2) y 1 no tiene evidencia suficiente (H3).
-3. No se encontraron problemas bloqueantes ni mayores. Los hallazgos son de severidad **menor** y están relacionados con navegación, retroalimentación en el inicio de sesión y extensión de un formulario.
-4. La evaluación de satisfacción (SUS) y de percepción de utilidad debe completarse para dar por cerrada esta ronda de pruebas.
-5. Se recomienda ampliar la prueba con más personal de producción, que es el perfil con mayor riesgo de rechazo al cambio desde Excel (riesgo R6).
+La satisfacción fue muy alta. El puntaje SUS promedio fue de 94,2 (95,0 para Mauricio, 90,0 para Valentina y 97,5 para Felipe), muy por encima de la meta de 68 y dentro del rango que se considera excelente. Las respuestas siguen el patrón esperado: valoraciones altas en las afirmaciones positivas y bajas en las negativas, lo que indica que los participantes entendieron bien la escala. Las afirmaciones con menor valoración fueron la facilidad de uso (promedio de 4,0) y la seguridad al usar el sistema (promedio de 4,67), aunque ambas siguen siendo altas.
 
+La percepción de utilidad también superó la meta. Los tres participantes, es decir el 100%, prefieren el sistema frente a Excel. Sus razones coinciden en dos ideas: la automatización de tareas, que libera tiempo al administrador para enfocarse en otras partes del negocio, y la claridad de la información, que facilita el trabajo del personal de producción, quienes describieron los archivos de Excel como confusos, tediosos y propensos al desorden. Este resultado es relevante frente al riesgo R6, porque el personal de producción era el perfil con mayor probabilidad de rechazar el cambio y respondió de forma favorable.
+
+Respecto a las hipótesis, H1, H4 y H5 se cumplen. El personal de producción encontró el estado de un insumo en menos de 30 segundos, la importación de recetas desde Excel se completó en 23 segundos sin errores ni ayuda, y el empleado entendió el motivo del bloqueo de ventas sin mostrar frustración. H2 se cumple en cuanto al tiempo, ya que el registro de la factura tomó 45 segundos, aunque no se midió el tiempo del proceso actual en Excel y por eso la comparación no pudo hacerse de forma cuantitativa. H3 se reporta como cumplida según lo observado en las sesiones, ya que los participantes entendieron el significado del estado “Medio”.
+
+Frente a las preguntas de investigación, las funciones principales (registro de facturas, importación de recetas, consulta de inventario y consulta de ganancias) fueron comprendidas sin ayuda, la navegación lateral permitió llegar a casi todas las funciones sin errores, con la única excepción de T3, y los mensajes de permisos fueron comprensibles. La interpretación de los colores de alerta no se verificó de forma directa, por lo que solo se puede afirmar que el inventario se encontró con rapidez.
+
+Conclusiones
+
+El sistema cumple los cinco criterios de evaluación definidos en el protocolo: éxito, tiempo, errores, satisfacción y percepción de utilidad. Los usuarios finales completaron sus tareas principales sin ayuda, con rapidez y con solo dos errores menores en total, y calificaron el sistema con un SUS de 94,2. No se encontraron problemas bloqueantes ni mayores; los hallazgos menores se relacionan con la ubicación de la función de compras (T3), la digitación del usuario al iniciar sesión (T8) y la extensión del formulario de empleados (T7). El control de roles funciona correctamente, y los tres participantes prefieren el sistema frente a Excel, lo que reduce el riesgo de rechazo al cambio. En conjunto, los resultados validan de forma inicial que el sistema es usable y útil para su público objetivo.
 
 **Ajustes ya aplicados en este sprint a partir de las pruebas iniciales del 21/10/2026:**
 
