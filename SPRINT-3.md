@@ -243,9 +243,9 @@ Las secciones 1 a 3 (Sprint 1) y 4 a 5 (Sprint 2) se mantienen. En esta versión
 
 > Todos los valores en pesos colombianos (COP) son estimaciones del equipo con supuestos explícitos. Por decisión del cliente en la Review del 9/11/2026, la lectura de facturas con IA queda desactivada, así que **se eliminan los costos de API de IA** de la operación.
 
-### Sección 6. Viabilidad del Proyecto
+## Sección 6. Viabilidad del Proyecto
 
-#### 6.1 Viabilidad técnica
+**6.1 Viabilidad técnica**
 
 | Pregunta | Evidencia | ¿Viable? |
 |---|---|---|
@@ -258,7 +258,7 @@ Las secciones 1 a 3 (Sprint 1) y 4 a 5 (Sprint 2) se mantienen. En esta versión
 
 **Limitación técnica reconocida:** el plan gratuito apaga el backend tras 15 minutos sin uso y la base gratuita vence a los 30 días. Para la operación real se presupuestó un plan pago (ver 6.3) y un respaldo con `pg_dump` (riesgo R2).
 
-#### 6.2 Viabilidad operativa
+**6.2 Viabilidad operativa**
 
 | Pregunta | Evidencia | ¿Viable? |
 |---|---|---|
@@ -271,7 +271,7 @@ Las secciones 1 a 3 (Sprint 1) y 4 a 5 (Sprint 2) se mantienen. En esta versión
 
 **Riesgo operativo principal:** la adopción del personal de producción (R6). Las pruebas de usabilidad lo reducen: los dos participantes de producción prefirieron el sistema frente a Excel.
 
-#### 6.3 Análisis costo-beneficio
+**6.3 Análisis costo-beneficio**
 
 **Costos** (del Caso de Negocio v2, ajustados sin IA):
 
