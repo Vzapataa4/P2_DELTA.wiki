@@ -192,7 +192,7 @@ Tiempos del administrador: promedio de 25 s en las 7 tareas (rango de 5 a 62 s).
 | # | Pregunta | Respuesta según los resultados |
 |---|---|---|
 | P1 | ¿Se encuentra rápido el inventario y se interpretan bien los colores de alerta? | Sí en rapidez (T3: 7 s, T8: 20 s). La interpretación de los colores no se verificó de forma directa. |
-| P2 | ¿Se entiende que la lectura de la factura es una sugerencia que hay que revisar antes de confirmar? | La tarea se completó sin errores en 45 s y la funcionalidad se percibió como clara. No se preguntó explícitamente si entendió que debía revisar la lectura. |
+| P2 | ¿Se entiende que la lectura de la factura es una sugerencia que hay que revisar antes de confirmar? | La tarea se completó sin errores en 70 s y la funcionalidad se percibió como clara. No se preguntó explícitamente si entendió que debía revisar la lectura. |
 | P3 | ¿El flujo de crear una receta desde Excel es claro, incluido el campo de unidad de medida y el precio de venta? | Sí. T5 se completó sin errores y el apartado se identificó fácilmente. |
 | P4 | ¿La navegación lateral permite llegar a cada función sin ayuda? | En general sí: 8 de 9 tareas sin errores de navegación. La excepción fue T3, donde el administrador entró primero a un menú equivocado. |
 | P5 | ¿Los mensajes de error y de permisos son comprensibles? | Sí. El mensaje de acceso denegado en T9 fue entendido. |
